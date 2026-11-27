@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>궤짝 서찰 — 두 시대의 추리</title>
-    <meta name="description" content="1793년 조선의 포교 강무혁과 2026년 서울의 형사 서지훈이 궤짝 서찰로 단서를 주고받는 협업 추리 게임. 양쪽 기록을 대조해 진술의 모순을 찾고, 타임라인을 재배열해 범인을 지목하세요. 사건 2종 수록." />
+    <meta name="description" content="1793년 조선의 포교 강무혁과 2026년 서울의 형사 서지훈이 궤짝 서찰로 단서를 주고받는 협업 추리 게임. 양쪽 기록을 대조해 진술의 모순을 찾고, 타임라인을 재배열해 범인을 지목하세요. 사건 2종 수록 · 신규 사건 계속 추가." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3ead6" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161c" />
@@ -136,6 +136,32 @@
       .case-card h3{ font-family:"Noto Serif KR", serif; font-size:19px; font-weight:900; margin:4px 0 4px; }
       .case-card p{ font-size:13.5px; margin:0; opacity:.75; }
       .case-card .cc-meta{ font-size:12.5px; font-weight:700; margin-top:10px; opacity:.85; }
+      .update-note{
+        display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; line-height:1.5;
+        padding:10px 14px; border-radius:10px; margin-bottom:14px; border:1px dashed;
+      }
+      body[data-era="joseon"] .update-note{ background:var(--card); border-color:var(--line); color:var(--ink-soft); }
+      body[data-era="modern"] .update-note{ background:var(--card-d); border-color:var(--line-d); color:var(--ink-dsoft); }
+      .update-note .dot{ flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:var(--acc); }
+      .case-card.coming{ cursor:default; position:relative; overflow:hidden; border-style:dashed; }
+      body[data-era="joseon"] .case-card.coming{ background:repeating-linear-gradient(-45deg, var(--card) 0 14px, #f3ead6 14px 28px); }
+      .case-card.coming h3, .case-card.coming .cc-no{ opacity:.55; }
+      .case-card.coming .cc-status.coming-badge{ opacity:1; color:var(--vermillion); border-color:var(--vermillion); background:rgba(179,64,42,.08); }
+      body[data-era="modern"] .case-card.coming .cc-status.coming-badge{ color:var(--amber); border-color:var(--amber); background:rgba(232,163,61,.1); }
+      .cc-sealed{
+        margin:12px 0 4px; padding:14px; border-radius:10px; text-align:center;
+        border:1.5px dashed; position:relative;
+      }
+      body[data-era="joseon"] .cc-sealed{ border-color:var(--line); background:rgba(243,234,214,.65); }
+      body[data-era="modern"] .cc-sealed{ border-color:var(--line-d); background:rgba(20,22,28,.35); }
+      .cc-sealed .seal-icon{ font-size:22px; line-height:1; display:block; margin-bottom:6px; filter:grayscale(.2); opacity:.85; }
+      .cc-sealed .seal-title{ font-family:"Noto Serif KR", serif; font-weight:900; font-size:14px; letter-spacing:.06em; filter:blur(1.2px); opacity:.65; margin:0; }
+      .cc-sealed .seal-sub{ font-size:12px; font-weight:700; opacity:.6; margin:2px 0 0; }
+      .cc-stamp{
+        position:absolute; right:12px; top:10px; border:2px solid var(--vermillion); color:var(--vermillion);
+        font-family:"Noto Serif KR", serif; font-weight:900; font-size:11px; letter-spacing:.18em; padding:2px 7px; border-radius:6px; transform:rotate(6deg); opacity:.8;
+      }
+      body[data-era="modern"] .cc-stamp{ border-color:var(--amber); color:var(--amber); }
       .rule-card{ margin-top:6px; }
 
       /* ---------- Cover ---------- */
@@ -409,6 +435,8 @@
           <h1 class="game-title" style="font-size:34px">사건 파일 보관함</h1>
           <p class="lead">1793년 조선의 포교 강무혁과 2026년 서울의 형사 서지훈. 궤짝에 넣은 서찰로 단서를 주고받으며, 양쪽 기록을 대조해 진실을 복원하는 협업 추리다.</p>
         </div>
+
+        <div class="update-note" role="note"><span class="dot" aria-hidden="true"></span><span>사건은 계속 업데이트됩니다 — 새로운 사건 파일이 정기적으로 추가돼요.</span></div>
 
         <div class="today-banner" id="todayBanner"></div>
 
@@ -1189,6 +1217,29 @@
             card.addEventListener("click", function(){ startCase(i); });
             list.appendChild(card);
           });
+
+          /* 다음 사건 예고 — 준비 중 (비활성) */
+          var nextNo = String(CASES.length + 1);
+          while (nextNo.length < 3) nextNo = "0" + nextNo;
+          var coming = el("div", "card case-card coming");
+          coming.setAttribute("aria-disabled", "true");
+          coming.setAttribute("aria-label", "다음 사건 예고 — 준비 중");
+          var cTop = el("div", "cc-top");
+          cTop.appendChild(el("span", "cc-no", "사건 파일 № " + nextNo + " — 다음 사건 예고"));
+          var cBadge = el("span", "cc-status coming-badge", "준비 중");
+          cTop.appendChild(cBadge);
+          coming.appendChild(cTop);
+          coming.appendChild(el("h3", null, "제목 미공개"));
+          coming.appendChild(el("p", null, "아직 봉인이 풀리지 않은 서찰이다. 어떤 시대, 어떤 사건이 기다리고 있을까."));
+          var sealed = el("div", "cc-sealed");
+          var stamp = el("span", "cc-stamp", "봉인");
+          sealed.appendChild(stamp);
+          sealed.appendChild(el("span", "seal-icon", "✉"));
+          sealed.appendChild(el("p", "seal-title", "궤짝에 도착한 새 서찰"));
+          sealed.appendChild(el("p", "seal-sub", "개봉 준비 중 — 아직 열 수 없습니다"));
+          coming.appendChild(sealed);
+          coming.appendChild(el("p", "cc-meta", "새로운 사건이 계속 추가됩니다. 다음 서찰을 기다려주세요."));
+          list.appendChild(coming);
         }
 
         /* =====================================================================
