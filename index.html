@@ -293,6 +293,22 @@
       .score-num small{ font-size:20px; font-weight:700; opacity:.6; }
       .grade{ font-size:19px; font-weight:900; margin-top:8px; color:var(--acc); }
       .score-sub{ font-size:13.5px; opacity:.75; margin-top:6px; }
+      .time-grade-box{ margin-top:18px; padding-top:16px; border-top:1px dashed; }
+      body[data-era="modern"] .time-grade-box{ border-color:var(--line-d); }
+      body[data-era="joseon"] .time-grade-box{ border-color:var(--line); }
+      .time-grade-box .tg-label{ font-size:11.5px; font-weight:900; letter-spacing:.14em; opacity:.6; margin:0 0 4px; }
+      .time-grade-box .tg-main{ font-family:"Noto Serif KR", serif; font-size:30px; font-weight:900; line-height:1.25; margin:0; font-variant-numeric:tabular-nums; }
+      .time-grade-box .tg-main .tg-rank{ color:var(--acc); }
+      .time-grade-box .tg-title{ font-size:16.5px; font-weight:900; margin:2px 0 0; color:var(--acc); }
+      .time-grade-box .tg-desc{ font-size:12.5px; opacity:.7; margin:2px 0 0; }
+      .tg-table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:13.5px; }
+      .tg-table td{ padding:7px 8px; border-bottom:1px dashed; text-align:left; }
+      body[data-era="joseon"] .tg-table td{ border-color:var(--line); }
+      body[data-era="modern"] .tg-table td{ border-color:var(--line-d); }
+      .tg-table tr:last-child td{ border-bottom:none; }
+      .tg-table .r{ font-weight:900; color:var(--acc); white-space:nowrap; width:52px; }
+      .tg-table .t{ font-weight:800; white-space:nowrap; }
+      .tg-table .w{ opacity:.7; text-align:right; white-space:nowrap; }
       .letters-duo{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
       .mini-letter{ background:#f8f1de; color:#38302a; border:1px solid #d9cba6; border-radius:6px; padding:18px; font-family:"Noto Serif KR", serif; font-size:14.5px; line-height:1.85; }
       .mini-letter .from{ font-weight:900; font-size:12.5px; letter-spacing:.1em; color:#8a6d3b; margin-bottom:8px; font-family:"Noto Sans KR", sans-serif; }
@@ -302,6 +318,10 @@
         background:linear-gradient(150deg, #262019 0%, #3d2c1c 100%); border:1px solid rgba(0,0,0,.35);
       }
       .share-card .sc-head{ font-family:"Noto Serif KR", serif; font-weight:900; font-size:16px; margin:0 0 12px; }
+      .share-card .sc-time{ font-family:"Noto Serif KR", serif; font-size:25px; font-weight:900; line-height:1.3; margin:0 0 2px; font-variant-numeric:tabular-nums; }
+      .share-card .sc-time .sc-rank{ color:#f0b269; }
+      .share-card .sc-timetitle{ font-size:14.5px; font-weight:800; color:#f0b269; margin:0 0 10px; }
+      .share-card .sc-challenge{ font-size:15px; font-weight:900; margin:0 0 14px; padding:11px 13px; border:1.5px dashed #f0b269; border-radius:10px; text-align:center; }
       .share-card .sc-grid{ font-size:21px; letter-spacing:.28em; line-height:1.5; margin:0 0 4px; font-variant-numeric:tabular-nums; }
       .share-card .sc-legend{ font-size:12px; opacity:.72; margin:0 0 12px; }
       .share-card pre{
@@ -394,6 +414,7 @@
             <li><b>과거는 바꿀 수 없다.</b> 조선의 기록은 이미 확정된 역사다 — 서찰이 하는 일은 진실을 복원하는 것뿐이다.</li>
             <li>서찰에 동봉할 단서는 <b>두 개까지</b>만 고를 수 있다. 무엇을 보내느냐에 따라 현대에서 열리는 유물이 달라진다.</li>
             <li>오답에는 딜레이가 붙는다 — 모순 대조 10초부터, 최종 추리 15초부터 틀릴수록 늘어나고, 오답이 쌓이면 다음 단계도 늦게 열린다.</li>
+            <li><b>푼 시간에 따라 시간 등급(S~D)과 칭호</b>가 붙는다. 딜레이로 기다린 시간도 소요 시간에 그대로 포함되니, 빨리·정확하게 풀수록 등급이 오른다. 기록은 결과 공유 카드에 남아 다른 사람의 도전이 된다.</li>
           </ul>
         </div>
       </section>
@@ -430,6 +451,17 @@
             <li>조선 파트에서 오답이 쌓이면, 모순을 맞힌 뒤에도 <b>서찰이 현대에 닿기까지 오답 1회당 5초</b>의 전달 지연이 붙는다. 최종 추리도 마찬가지로, 오답이 있으면 사건 종결까지 지연이 붙는다.</li>
             <li>서찰에 담지 않은 유물은 현대에서 <b>추가 감정(−5점, 10초)</b>을 거쳐야 열린다. 기다리는 동안 힌트와 수사 노트는 계속 볼 수 있다.</li>
           </ul>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3>시간 등급 — 얼마나 빨리 풀었나</h3>
+          <p style="font-size:13.5px;margin:0;opacity:.8">수사를 시작한 순간부터 사건이 닫힐 때까지의 소요 시간으로 정해진다. 오답 딜레이로 기다린 시간도 포함된다.</p>
+          <table class="tg-table">
+            <tr><td class="r">S등급</td><td class="t">포도청 명탐정</td><td class="w">5분 이내</td></tr>
+            <tr><td class="r">A등급</td><td class="t">눈썰미 좋은 나장</td><td class="w">8분 이내</td></tr>
+            <tr><td class="r">B등급</td><td class="t">노련한 포교</td><td class="w">10분 이내</td></tr>
+            <tr><td class="r">C등급</td><td class="t">침착한 수사관</td><td class="w">15분 이내</td></tr>
+            <tr><td class="r">D등급</td><td class="t">끈기의 순라꾼</td><td class="w">15분 초과</td></tr>
+          </table>
         </div>
         <button class="btn btn-primary" id="btnStart" type="button">수사 시작하기</button>
         <p class="gate-note" id="coverMeta"></p>
@@ -565,10 +597,19 @@
           <p class="score-num"><span id="finalScore">100</span><small> / 100</small></p>
           <p class="grade" id="finalGrade"></p>
           <p class="score-sub" id="finalSub"></p>
+          <div class="time-grade-box">
+            <p class="tg-label">소요 시간 · 시간 등급</p>
+            <p class="tg-main"><span id="finalElapsed">00:00</span> · <span class="tg-rank" id="finalTimeRank">–</span>등급</p>
+            <p class="tg-title" id="finalTimeTitle"></p>
+            <p class="tg-desc" id="finalTimeDesc"></p>
+          </div>
         </div>
 
         <div class="share-card">
           <p class="sc-head">결과 공유 카드</p>
+          <p class="sc-time">⏱ <span id="shareElapsed">00:00</span> · <span class="sc-rank" id="shareTimeRank">–</span>등급</p>
+          <p class="sc-timetitle" id="shareTimeTitle"></p>
+          <p class="sc-challenge">이 기록, 깰 수 있으면 도전해 봐.</p>
           <p class="sc-grid" id="shareGrid"></p>
           <p class="sc-legend">■ 한 번에 통과 · ▨ 오답을 딛고 통과 · □ 힌트 사용 — 단계 순서: 모순 대조 / 타임라인 / 최종 추리</p>
           <pre id="shareText"></pre>
@@ -886,7 +927,7 @@
            Where storage is unavailable (e.g. a sandboxed preview), everything
            falls back to in-memory for the visit instead of breaking. */
         var LS_KEY = "gwejjag-records-v1";
-        var records = loadRecords(); /* caseId -> {score, grade, elapsed, wrongs, hints, delaySec, plays} */
+        var records = loadRecords(); /* caseId -> {score, grade, elapsed, timeRank, timeTitle, wrongs, hints, delaySec, plays} */
         function loadRecords(){
           try {
             var raw = window.localStorage.getItem(LS_KEY);
@@ -912,6 +953,19 @@
                : score >= 80 ? "포도청 에이스"
                : score >= 60 ? "사건 해결 — 콜드 케이스 종결"
                : "우여곡절 끝의 해결";
+        }
+        /* 시간 등급 — 소요 시간(딜레이 포함)으로 정해지는 등급과 칭호 */
+        function timeGradeOf(sec){
+          if (sec <= 300) return { rank:"S", title:"포도청 명탐정", desc:"5분 이내 해결" };
+          if (sec <= 480) return { rank:"A", title:"눈썰미 좋은 나장", desc:"8분 이내 해결" };
+          if (sec <= 600) return { rank:"B", title:"노련한 포교", desc:"10분 이내 해결" };
+          if (sec <= 900) return { rank:"C", title:"침착한 수사관", desc:"15분 이내 해결" };
+          return { rank:"D", title:"끈기의 순라꾼", desc:"15분 초과 — 끝까지 파헤쳤다" };
+        }
+        var TIME_RANK_ORDER = { S:0, A:1, B:2, C:3, D:4 };
+        function timeGradeOfRecord(rec){
+          if (rec && rec.timeRank && rec.timeTitle) return { rank:rec.timeRank, title:rec.timeTitle };
+          return timeGradeOf(rec && typeof rec.elapsed === "number" ? rec.elapsed : 0);
         }
         function fmt(sec){
           var m = Math.floor(sec/60), s = sec%60;
@@ -1082,13 +1136,22 @@
           var solved = Object.keys(records).length;
           var avg = 0, best = "—";
           if (solved){
-            var sum = 0, bestScore = -1;
-            Object.keys(records).forEach(function(k){ sum += records[k].score; if (records[k].score > bestScore){ bestScore = records[k].score; best = records[k].grade; } });
+            var sum = 0, bestRec = null;
+            Object.keys(records).forEach(function(k){
+              sum += records[k].score;
+              var r = records[k], tg = timeGradeOfRecord(r);
+              if (!bestRec
+                  || TIME_RANK_ORDER[tg.rank] < TIME_RANK_ORDER[bestRec.tg.rank]
+                  || (TIME_RANK_ORDER[tg.rank] === TIME_RANK_ORDER[bestRec.tg.rank] && r.elapsed < bestRec.rec.elapsed)){
+                bestRec = { rec:r, tg:tg };
+              }
+            });
             avg = Math.round(sum / solved);
+            if (bestRec) best = bestRec.tg.rank + " · " + bestRec.tg.title;
           }
           var rr = $("#recordsRow");
           rr.innerHTML = "";
-          [["해결한 사건", solved + " / " + CASES.length], ["평균 점수", solved ? String(avg) : "—"], ["최고 등급", best]].forEach(function(pair){
+          [["해결한 사건", solved + " / " + CASES.length], ["평균 점수", solved ? String(avg) : "—"], ["최고 시간 등급", best]].forEach(function(pair){
             var d = el("div", "card rec");
             d.appendChild(el("b", null, pair[1]));
             d.appendChild(el("span", null, pair[0]));
@@ -1110,7 +1173,7 @@
             card.appendChild(top);
             card.appendChild(el("h3", null, c.caseName));
             card.appendChild(el("p", null, c.sub));
-            card.appendChild(el("p", "cc-meta", "예상 " + c.minutes + " · 난이도 " + c.difficulty + (rec ? " · 소요 " + fmt(rec.elapsed) + " · " + rec.grade : "")));
+            card.appendChild(el("p", "cc-meta", "예상 " + c.minutes + " · 난이도 " + c.difficulty + (rec ? " · 소요 " + fmt(rec.elapsed) + " · 시간 등급 " + timeGradeOfRecord(rec).rank + " (" + timeGradeOfRecord(rec).title + ") · " + rec.grade : "")));
             card.addEventListener("click", function(){ startCase(i); });
             list.appendChild(card);
           });
@@ -1641,8 +1704,13 @@
           });
           $("#finalScore").textContent = state.score;
           var g = gradeOf(state.score);
+          var tg = timeGradeOf(state.elapsed);
           $("#finalGrade").textContent = g;
           $("#finalSub").textContent = "소요 시간 " + fmt(state.elapsed) + " · 오답 " + state.wrongs + "회 · 힌트 " + state.hints + "회 · 오답 지연 총 " + state.totalDelaySec + "초";
+          $("#finalElapsed").textContent = fmt(state.elapsed);
+          $("#finalTimeRank").textContent = tg.rank;
+          $("#finalTimeTitle").textContent = tg.title;
+          $("#finalTimeDesc").textContent = tg.desc + " — 딜레이로 기다린 시간까지 포함한 기록이다";
           /* share card */
           var marks = [
             state.stageFlags.hintUsed && state.stageFlags.contraClean ? "□" : stageMark(state.stageFlags.contraClean),
@@ -1650,17 +1718,22 @@
             state.stageFlags.hintUsed && state.stageFlags.deduceClean ? "□" : stageMark(state.stageFlags.deduceClean)
           ];
           $("#shareGrid").textContent = marks.join(" ");
+          $("#shareElapsed").textContent = fmt(state.elapsed);
+          $("#shareTimeRank").textContent = tg.rank;
+          $("#shareTimeTitle").textContent = tg.title + " · " + tg.desc;
           var share =
             "궤짝 서찰 — 두 시대의 추리\n" +
             "사건 № " + c.no + " 「" + c.caseName + "」 해결\n" +
+            "⏱ " + fmt(state.elapsed) + " 만에 해결 · 시간 등급 " + tg.rank + " — " + tg.title + "\n" +
             marks.join(" ") + "  (모순 대조 / 타임라인 / 최종 추리)\n" +
             "점수 " + state.score + "/100 · " + g + "\n" +
-            "소요 " + fmt(state.elapsed) + " · 오답 " + state.wrongs + "회 · 힌트 " + state.hints + "회 · 지연 총 " + state.totalDelaySec + "초";
+            "오답 " + state.wrongs + "회 · 힌트 " + state.hints + "회 · 지연 총 " + state.totalDelaySec + "초\n" +
+            "이 기록, 깰 수 있으면 도전해 봐 — 너는 몇 분 만에 풀 수 있어?";
           $("#shareText").textContent = share;
-          /* save record (best score kept) */
+          /* save record (best run kept: higher score first, then faster time) */
           var prev = records[c.id];
-          if (!prev || state.score >= prev.score){
-            records[c.id] = { score:state.score, grade:g, elapsed:state.elapsed, wrongs:state.wrongs, hints:state.hints, delaySec:state.totalDelaySec, plays:(prev ? prev.plays + 1 : 1) };
+          if (!prev || state.score > prev.score || (state.score === prev.score && state.elapsed < prev.elapsed)){
+            records[c.id] = { score:state.score, grade:g, elapsed:state.elapsed, timeRank:tg.rank, timeTitle:tg.title, wrongs:state.wrongs, hints:state.hints, delaySec:state.totalDelaySec, plays:(prev ? prev.plays + 1 : 1) };
           } else {
             prev.plays += 1;
           }
