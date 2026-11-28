@@ -138,6 +138,19 @@
         padding:16px 20px; font-size:18px; border-radius:14px; min-height:3.5rem;
       }
       .quick-start .qs-note{ font-size:12.5px; margin:10px 0 0; opacity:.7; text-align:center; }
+      /* ---------- Challenge banner (record link visitor) ---------- */
+      .challenge-banner{
+        position:relative; border-radius:16px; padding:20px; margin-bottom:16px; color:#f5ecd7;
+        background:linear-gradient(135deg, #1d2027 0%, #33241a 62%, #59331f 100%);
+        border:1.5px solid var(--amber); box-shadow:0 12px 28px rgba(30,20,8,.3);
+      }
+      .challenge-banner .cb-tag{ font-size:12px; font-weight:900; letter-spacing:.14em; color:#f0b269; margin:0 0 6px; }
+      .challenge-banner .cb-text{ font-family:"Noto Serif KR", serif; font-size:19px; font-weight:900; line-height:1.55; margin:0 0 14px; }
+      .challenge-banner .cb-btn{ background:var(--amber); color:var(--amber-ink); width:auto; margin-top:0; padding:11px 20px; }
+      .challenge-banner .cb-close{
+        position:absolute; top:6px; right:6px; width:36px; height:36px; min-height:36px; border:none; background:transparent;
+        color:#f5ecd7; font-size:15px; opacity:.7; border-radius:50%; line-height:1;
+      }
       /* ---------- Collapsible rules / flow strip ---------- */
       details.rule-card summary{ cursor:pointer; font-weight:900; font-size:16.5px; list-style-position:inside; }
       details.rule-card .memo{ margin-top:12px; }
@@ -452,6 +465,13 @@
 
       <!-- ============ HOME: CASE FILES ============ -->
       <section class="screen active" id="s-home">
+        <div class="challenge-banner" id="challengeBanner" hidden>
+          <button class="cb-close" id="cbClose" type="button" aria-label="도전 배너 닫기">✕</button>
+          <p class="cb-tag" id="cbTag">도전장이 도착했다</p>
+          <p class="cb-text" id="cbText"></p>
+          <button class="btn cb-btn" id="cbStart" type="button">이 사건 바로 수사 시작</button>
+        </div>
+
         <div class="quick-start" id="quickStart"></div>
 
         <div class="home-head">
@@ -1038,6 +1058,16 @@
         function fmt(sec){
           var m = Math.floor(sec/60), s = sec%60;
           return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        }
+        function fmtKo(sec){
+          var m = Math.floor(sec/60), s = sec%60;
+          if (m <= 0) return s + "초";
+          return m + "분 " + (s<10?"0":"") + s + "초";
+        }
+        /* 결과 공유 링크 — 스포일러 없이 사건 번호·시간 등급·소요 초만 담는다 */
+        var SITE_URL = "https://gwejjag-seocal.vercel.app/";
+        function recordLink(c, tg, sec){
+          return SITE_URL + "?c=" + c.no + "&g=" + tg.rank + "&t=" + sec;
         }
 
         /* ---------- per-playthrough state ---------- */
@@ -1769,6 +1799,7 @@
         });
 
         /* ---------- ending ---------- */
+        var shareBodyText = "", shareLink = "";
         function stageMark(clean){
           if (!clean) return "▨";
           return "■";
@@ -1815,7 +1846,8 @@
           $("#shareElapsed").textContent = fmt(state.elapsed);
           $("#shareTimeRank").textContent = tg.rank;
           $("#shareTimeTitle").textContent = tg.title + " · " + tg.desc;
-          var share =
+          var link = recordLink(c, tg, state.elapsed);
+          shareBodyText =
             "궤짝 서찰 — 두 시대의 추리\n" +
             "사건 № " + c.no + " 「" + c.caseName + "」 해결\n" +
             "⏱ " + fmt(state.elapsed) + " 만에 해결 · 시간 등급 " + tg.rank + " — " + tg.title + "\n" +
@@ -1823,7 +1855,8 @@
             "점수 " + state.score + "/100 · " + g + "\n" +
             "오답 " + state.wrongs + "회 · 힌트 " + state.hints + "회 · 지연 총 " + state.totalDelaySec + "초\n" +
             "이 기록, 깰 수 있으면 도전해 봐 — 너는 몇 분 만에 풀 수 있어?";
-          $("#shareText").textContent = share;
+          shareLink = link;
+          $("#shareText").textContent = shareBodyText + "\n" + link;
           /* save record (best run kept: higher score first, then faster time) */
           var prev = records[c.id];
           if (!prev || state.score > prev.score || (state.score === prev.score && state.elapsed < prev.elapsed)){
@@ -1859,7 +1892,9 @@
         if (navigator.share){
           shareBtn.style.display = "";
           shareBtn.addEventListener("click", function(){
-            navigator.share({ title:"궤짝 서찰 — 두 시대의 추리", text:$("#shareText").textContent }).catch(function(){});
+            var data = { title:"궤짝 서찰 — 두 시대의 추리", text: shareBodyText || $("#shareText").textContent };
+            if (shareLink) data.url = shareLink;
+            navigator.share(data).catch(function(){});
           });
         } else {
           $("#btnCopyResult").style.gridColumn = "1 / -1";
@@ -1898,6 +1933,27 @@
         state.finished = true; /* home is not a playthrough */
         renderHome();
         go("s-home");
+
+        /* ---------- 도전 링크 (?c=사건번호&g=등급&t=소요초) ----------
+           공유 링크로 들어온 방문자에게 첫 화면 상단에 도전 배너를 띄운다.
+           파라미터가 없거나 형식이 어긋나면 조용히 무시한다. */
+        (function(){
+          var params;
+          try { params = new URLSearchParams(window.location.search); } catch(e){ return; }
+          var cNo = params.get("c"), g = params.get("g");
+          var t = parseInt(params.get("t"), 10);
+          if (!cNo || !g || !(g in TIME_RANK_ORDER) || isNaN(t) || t < 1 || t > 86400) return;
+          var idx = -1;
+          CASES.forEach(function(cs, i){ if (cs.no === cNo) idx = i; });
+          if (idx < 0) return;
+          var cc = CASES[idx];
+          $("#cbTag").textContent = "도전장이 도착했다 — 사건 № " + cc.no + " 「" + cc.caseName + "」";
+          $("#cbText").textContent = "누군가 이 사건을 " + g + "등급 · " + fmtKo(t) + "에 풀었습니다. 이 기록, 깰 수 있으면 도전해 봐.";
+          var banner = $("#challengeBanner");
+          banner.hidden = false;
+          $("#cbClose").addEventListener("click", function(){ banner.hidden = true; });
+          $("#cbStart").addEventListener("click", function(){ startCase(idx); });
+        })();
       })();
     </script>
   </body>
