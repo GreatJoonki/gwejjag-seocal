@@ -172,6 +172,13 @@
       .case-card h3{ font-family:"Noto Serif KR", serif; font-size:19px; font-weight:900; margin:4px 0 4px; }
       .case-card p{ font-size:13.5px; margin:0; opacity:.75; }
       .case-card .cc-meta{ font-size:12.5px; font-weight:700; margin-top:10px; opacity:.85; }
+      .case-card .cc-best{ margin-top:10px; padding:10px 12px; border-radius:10px; font-size:13.5px; font-weight:800; line-height:1.5; border:1px solid; }
+      body[data-era="joseon"] .cc-best{ border-color:var(--line); background:var(--paper); }
+      body[data-era="modern"] .cc-best{ border-color:var(--line-d); background:var(--charcoal2); }
+      .case-card .cc-best .cc-best-label{ display:block; font-size:11px; font-weight:900; letter-spacing:.12em; opacity:.6; margin-bottom:2px; }
+      .case-card .cc-best .cc-best-rank{ color:var(--acc); font-family:"Noto Serif KR", serif; font-size:15px; }
+      .case-card .cc-best.empty{ border-style:dashed; font-weight:700; opacity:.78; }
+      .case-card .cc-best.empty .cc-best-label{ opacity:.55; }
       .update-note{
         display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; line-height:1.5;
         padding:10px 14px; border-radius:10px; margin-bottom:14px; border:1px dashed;
@@ -481,7 +488,7 @@
           <p class="lead">1793년 조선의 포교 강무혁과 2026년 서울의 형사 서지훈. 궤짝에 넣은 서찰로 단서를 주고받으며, 양쪽 기록을 대조해 진실을 복원하는 협업 추리다.</p>
         </div>
 
-        <div class="update-note" role="note"><span class="dot" aria-hidden="true"></span><span>사건은 계속 업데이트됩니다 — 새로운 사건 파일이 정기적으로 추가돼요.</span></div>
+        <div class="update-note" role="note"><span class="dot" aria-hidden="true"></span><span>사건은 계속 업데이트됩니다 — 새 사건은 매주 금요일에 열립니다.</span></div>
 
         <div class="records" id="recordsRow"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 0 16px">
@@ -1272,7 +1279,21 @@
             card.appendChild(top);
             card.appendChild(el("h3", null, c.caseName));
             card.appendChild(el("p", null, c.sub));
-            card.appendChild(el("p", "cc-meta", "예상 " + c.minutes + " · 난이도 " + c.difficulty + (rec ? " · 소요 " + fmt(rec.elapsed) + " · 시간 등급 " + timeGradeOfRecord(rec).rank + " (" + timeGradeOfRecord(rec).title + ") · " + rec.grade : "")));
+            card.appendChild(el("p", "cc-meta", "예상 " + c.minutes + " · 난이도 " + c.difficulty));
+            var bestBox = el("div", "cc-best" + (rec ? "" : " empty"));
+            if (rec){
+              var tgRec = timeGradeOfRecord(rec);
+              bestBox.appendChild(el("span", "cc-best-label", "내 최고 기록"));
+              var bestLine = el("span");
+              var rankSpan = el("span", "cc-best-rank", tgRec.rank + "등급");
+              bestLine.appendChild(rankSpan);
+              bestLine.appendChild(document.createTextNode(" · " + fmt(rec.elapsed) + " · " + tgRec.title + " · " + rec.score + "점"));
+              bestBox.appendChild(bestLine);
+            } else {
+              bestBox.appendChild(el("span", "cc-best-label", "내 최고 기록"));
+              bestBox.appendChild(document.createTextNode("아직 수사 기록 없음 — 첫 기록에 도전해 보세요"));
+            }
+            card.appendChild(bestBox);
             card.addEventListener("click", function(){ startCase(i); });
             list.appendChild(card);
           });
@@ -1297,7 +1318,7 @@
           sealed.appendChild(el("p", "seal-title", "궤짝에 도착한 새 서찰"));
           sealed.appendChild(el("p", "seal-sub", "개봉 준비 중 — 아직 열 수 없습니다"));
           coming.appendChild(sealed);
-          coming.appendChild(el("p", "cc-meta", "새로운 사건이 계속 추가됩니다. 다음 서찰을 기다려주세요."));
+          coming.appendChild(el("p", "cc-meta", "새 사건은 매주 금요일에 열립니다. 다음 서찰을 기다려주세요."));
           list.appendChild(coming);
         }
 
@@ -1940,11 +1961,13 @@
         (function(){
           var params;
           try { params = new URLSearchParams(window.location.search); } catch(e){ return; }
-          var cNo = params.get("c"), g = params.get("g");
+          var cRaw = params.get("c"), gRaw = params.get("g");
+          var g = gRaw ? String(gRaw).trim().toUpperCase() : "";
           var t = parseInt(params.get("t"), 10);
-          if (!cNo || !g || !(g in TIME_RANK_ORDER) || isNaN(t) || t < 1 || t > 86400) return;
+          var cNum = cRaw != null ? parseInt(String(cRaw).trim(), 10) : NaN;
+          if (isNaN(cNum) || !g || !(g in TIME_RANK_ORDER) || isNaN(t) || t < 1 || t > 86400) return;
           var idx = -1;
-          CASES.forEach(function(cs, i){ if (cs.no === cNo) idx = i; });
+          CASES.forEach(function(cs, i){ if (parseInt(cs.no, 10) === cNum) idx = i; });
           if (idx < 0) return;
           var cc = CASES[idx];
           $("#cbTag").textContent = "도전장이 도착했다 — 사건 № " + cc.no + " 「" + cc.caseName + "」";
