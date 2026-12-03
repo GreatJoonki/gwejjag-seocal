@@ -515,6 +515,17 @@
 
         <div class="quick-start" id="quickStart"></div>
 
+        <details class="card rule-card">
+          <summary>궤짝의 규칙 — 처음이면 펼쳐보기</summary>
+          <ul class="memo">
+            <li><b>과거는 바꿀 수 없다.</b> 서찰이 하는 일은 진실을 복원하는 것뿐이다.</li>
+            <li>진술은 한 장씩 열린다. 서로 어긋나는 <b>두 진술</b>을 골라 대조하면 된다.</li>
+            <li>첫 모순 대조는 <b>연습</b> — 틀려도 감점도 기다림도 없다. 진짜 감점과 대기는 그다음부터.</li>
+            <li>서찰에 동봉할 단서는 <b>두 개까지</b> — 무엇을 보내느냐에 따라 현대에서 열리는 유물이 달라진다.</li>
+            <li><b>시간 등급(S~D)과 오답 딜레이 규칙은 사건을 마친 뒤 결과 화면에서</b> 자세히 볼 수 있다.</li>
+          </ul>
+        </details>
+
         <div class="home-head">
           <h1 class="game-title" style="font-size:30px">사건 파일 보관함</h1>
           <p class="lead">조선의 포교와 현대의 형사가 서찰로 단서를 주고받는 협업 추리.</p>
@@ -529,17 +540,6 @@
         </div>
 
         <div id="caseList"></div>
-
-        <details class="card rule-card">
-          <summary>궤짝의 규칙 — 처음이면 펼쳐보기</summary>
-          <ul class="memo">
-            <li><b>과거는 바꿀 수 없다.</b> 서찰이 하는 일은 진실을 복원하는 것뿐이다.</li>
-            <li>진술은 한 장씩 열린다. 서로 어긋나는 <b>두 진술</b>을 골라 대조하면 된다.</li>
-            <li>첫 모순 대조는 <b>연습</b> — 틀려도 감점도 기다림도 없다. 진짜 감점과 대기는 그다음부터.</li>
-            <li>서찰에 동봉할 단서는 <b>두 개까지</b> — 무엇을 보내느냐에 따라 현대에서 열리는 유물이 달라진다.</li>
-            <li><b>시간 등급(S~D)과 오답 딜레이 규칙은 사건을 마친 뒤 결과 화면에서</b> 자세히 볼 수 있다.</li>
-          </ul>
-        </details>
       </section>
 
       <!-- ============ COVER ============ -->
@@ -780,12 +780,23 @@
         function html(elm, str){ elm.innerHTML = str; }
 
         /* =====================================================================
-           CASE DATA — 사건은 이 형식으로 적으면 게임이 자동으로 만들어진다.
-           새 사건 추가 = CASES 배열에 객체 하나를 더 넣는 것으로 끝난다.
+           ★ 사건 데이터 전용 구역 (스크립트 최상단) ★
+           ---------------------------------------------------------------------
+           모든 사건(브리핑·진술·단서·감정·타임라인·최종 추리·결말)은
+           오직 아래 CASE_DATA 배열에만 있다.
+           새 사건 추가 방법: 이 배열에 사건 객체 하나만 추가하면 끝난다.
+           추가만으로 목록 카드·브리핑·진술·단서 선택·타임라인·최종 추리·
+           결말·기록·공유까지 전부 자동으로 연결된다.
+           (렌더링·진행 로직은 아래 데이터를 읽어 동작하며, 사건별
+            하드코딩은 두지 않는다.)
+           공개 규칙: 각 사건의 releaseDate(YYYY-MM-DD)가 공개일이다.
+           플레이어 기기의 로컬 날짜가 공개일 00:00을 지나면 코드 변경
+           없이 자동으로 플레이 가능해지고, 그 전에는 봉인 예고 카드로
+           표시된다. releaseDate가 없으면 즉시 공개로 본다.
            ===================================================================== */
-        var CASES = [
+        var CASE_DATA = [
         {
-          id:"001", no:"001",
+          id:"001", no:"001", releaseDate:"2026-11-27",
           title:"궤짝 서찰", sub:"혼례 전날 밤, 사라진 신부",
           caseName:"사라진 신부",
           hook:"혼례 전날 밤, 신부가 사라졌다 — 용의자 네 명의 말이 서로 어긋난다.",
@@ -926,7 +937,7 @@
           }
         },
         {
-          id:"002", no:"002",
+          id:"002", no:"002", releaseDate:"2026-11-27",
           title:"약방의 밤", sub:"쓰러진 주인과 사라진 녹용",
           caseName:"약방의 녹용",
           hook:"약방 주인이 쓰러지고 녹용이 사라졌다 — 창고는 잠겨 있었는데, 자정에 연기가 났다.",
@@ -1065,7 +1076,7 @@
           }
         },
         {
-          id:"003", no:"003",
+          id:"003", no:"003", releaseDate:"2026-11-29",
           title:"타버린 장부", sub:"외상 장부만 골라 탄 밤",
           caseName:"타버린 장부",
           hook:"외상 장부만 골라 탄 밤 — 빚 300냥이 재가 됐다",
@@ -1203,7 +1214,7 @@
           }
         },
         {
-          id:"004", no:"004",
+          id:"004", no:"004", releaseDate:"2026-12-02",
           title:"얼음 창고의 열쇠", sub:"사라진 얼음 열 덩이와 쓰러진 창고지기",
           caseName:"얼음 창고의 열쇠",
           hook:"녹으면 증거도 사라진다 — 사라진 얼음 열 덩이와 쓰러진 창고지기",
@@ -1339,8 +1350,191 @@
             "c-wheel":    { era:"2026 · 현대", title:"깊게 팬 바퀴 자국", text:"자정 무렵의 바퀴 자국은 깊게 패어 있다. 무거운 짐 — 얼음을 실은 수레였다." },
             "c-stone":    { era:"2026 · 현대", title:"피 묻은 돌", text:"칠성의 머리 상처와 맞는 크기의 돌. 몸싸움 때 쓰인 것으로 보인다." }
           }
+        },
+        {
+          id:"005", no:"005", releaseDate:"2026-12-11",
+          title:"젖지 않은 두루마리", sub:"장대비 밤, 사라진 족보 두루마리",
+          caseName:"젖지 않은 두루마리",
+          hook:"장대비 밤, 족보가 사라졌다 — 젖지 않은 종이가 범인을 말한다",
+          minutes:"7~10분", difficulty:"보통",
+          lead:"장대비 밤, 문중 족보 두루마리가 사라졌다. 종이는 비에 젖으면 끝장이다 — 그런데 범인이 남긴 종이는 젖지 않았다. 231년 뒤, 서고 터의 발굴이 그 밤을 다시 연다.",
+          briefing:{
+            era:"1795 · 조선 — 사건 개요", title:"장대비 밤, 사라진 족보 두루마리",
+            img:null, imgAlt:"", caption:"",
+            paras:[
+              "1795년 한여름, 한양 남촌. 서씨 문중 서고에 대대로 내려온 <b>족보 두루마리 한 축</b>이 하룻밤 새 사라졌다.",
+              "그날 밤엔 장대비가 쏟아졌다. 종이 두루마리가 비를 맞고 나갔다면 흠뻑 젖었어야 한다.",
+              "서고 문은 아침까지 잠겨 있었다고 한다. 네 사람의 말이 또 어긋난다."
+            ],
+            timeline:[
+              { when:"해시 亥時", sub:"밤 9~11시", what:"장대비가 쏟아지는 가운데, 서기 득룡이 베끼기를 마치고 서고를 나왔다. 서고지기 봉수가 문을 잠갔다고 한다." },
+              { when:"자시 子時", sub:"밤 11~1시", what:"비는 그쳤다. 몸종 춘심이 서고 뒤 광(光)에서 등불빛이 새어 나오는 것을 봤다고 한다." },
+              { when:"축시 丑時", sub:"새벽 1~3시", what:"집안은 잠잠했다. 광의 불도 꺼져 있었다." },
+              { when:"인시 寅時", sub:"새벽 3~5시", what:"서고 문을 열자, 족보 두루마리가 있어야 할 선반이 비어 있었다." }
+            ],
+            memoTitle:"현장 메모 — 강무혁의 수첩",
+            memo:[
+              "서고 자물쇠는 부서진 흔적 없이 멀쩡했다. 서고 열쇠는 서고지기 봉수와 종손 태영 — 둘만 갖고 있다.",
+              "서고 뒤 광의 열쇠는 서기 득룡만 갖고 있다. 광은 서고와 등을 맞댄 작은 창고다.",
+              "서고 앞 돌길의 젖은 발자국은 서고에서 광 쪽으로만 이어져 있었다. 마을 쪽으로 나간 발자국은 없었다."
+            ],
+            briefingClue:"c-dry"
+          },
+          statements:[
+            { key:"deuk", initial:"득", name:"서득룡", role:"문중 서기 · 38세 — 족보를 새로 베끼던 사람",
+              quote:"“해시 정각까지 족보 베끼기를 했습니다.<br>마치고는 <b>두루마리를 선반에 도로 올려두고</b> 서고를 나왔지요.<br>큰 비를 맞으며 집으로 가서, 젖은 옷을 갈아입고 잤습니다.”" },
+            { key:"bong", initial:"봉", name:"봉수", role:"서고지기 노인 · 62세 — 밤마다 서고를 잠그는 사람",
+              quote:"“득룡이가 나온 뒤, 문을 잠그기 전에 선반을 확인했습니다.<br>두루마리가 걸려 있어야 할 자리엔 <b>빈 축걸이만</b> 있었습니다.<br>베끼느라 잠깐 빼둔 줄로만 알았지요. 그 뒤 문은 아침까지 잠겨 있었습니다.”" },
+            { key:"chun", initial:"춘", name:"춘심", role:"몸종 · 20세 — 그날 밤 광의 불빛을 본 사람",
+              quote:"“자시 무렵 물을 길으러 나갔는데, 비는 이미 그쳐 있었습니다.<br>서고 뒤 <b>광에서 등불빛</b>이 새어 나왔어요. 누군가 안에 있었습니다.<br>무서워서 가까이 가지는 못했습니다.”" },
+            { key:"tae", initial:"태", name:"서태영", role:"문중 종손 · 24세 — 서고 열쇠를 가진 또 한 사람",
+              quote:"“그날 밤 저는 사랑채에서 글을 읽었습니다.<br>서고 열쇠야 갖고 있지만, 광 열쇠는 득룡 형님만 갖고 있습니다.<br>저는 광에 간 적이 없습니다.”" }
+          ],
+          chips:[
+            { v:"a", who:"서득룡", text:"“해시 정각, 두루마리를 선반에 도로 올려두고 서고를 나왔다”" },
+            { v:"b", who:"봉수", text:"“해시에 잠그기 전 확인한 선반엔 두루마리가 없었다 — 빈 축걸이뿐이었다”" },
+            { v:"c", who:"춘심", text:"“자시 무렵, 서고 뒤 광에서 등불빛이 새어 나왔다”" },
+            { v:"d", who:"서태영", text:"“광 열쇠는 득룡 형님만 갖고 있다”" },
+            { v:"e", who:"서득룡", text:"“큰 비를 맞으며 집으로 가 잤다”" }
+          ],
+          contraAnswer:"ab",
+          contraGood:"<span class='stamp'>모순 발견</span><p style='margin:0'>득룡은 해시에 <b>두루마리를 선반에 올려두고 나왔다</b>고 했다. 그런데 그 직후 문을 잠근 봉수는, 잠그기 전 선반에 <b>두루마리가 없었다</b>고 했다 — 빈 축걸이뿐이었다는 것이다. 두루마리는 문이 잠기기 전에 이미 사라져 있었다. 그 시간, 서고에 혼자 있던 사람은 베끼기를 하던 득룡뿐이다.</p><p style='margin:10px 0 0'>하지만 두루마리가 '어디로' 갔는지는 1795년의 눈으로는 증명할 수 없다. 장대비를 맞고 나갔다면 종이는 젖었어야 한다. 젖지 않았다면 — 멀리 가지 않았다는 뜻이다. 그 증거는 땅이 기억하고 있을 것이다.</p>",
+          contraBad:"이 둘은 부딪히지 않아요 — 같은 걸 두고 다르게 말한 게 아닙니다. '해시에 선반에 두루마리가 있었나'를 말한 진술끼리 비교해 보세요.",
+          hintContra:"'두루마리가 해시에 선반에 있었는가'를 말한 진술이 두 개 있다. 그 둘을 나란히 놓아 보라.",
+          enclosures:[
+            { id:"enc-axis", label:"빈 축걸이 기록", desc:"두루마리가 걸려 있어야 할 자리의 빈 축걸이에 대한 현장 기록", ev:0 },
+            { id:"enc-oil", label:"기름종이 조각", desc:"서고 앞 돌길에서 주운, 물에 젖지 않는 기름종이 조각에 대한 메모", ev:1 },
+            { id:"enc-loftkey", label:"광 열쇠 기록", desc:"광 열쇠는 득룡만 가졌다는 현장 기록", ev:2 },
+            { id:"enc-copy", label:"베낀 사본 조각", desc:"득룡이 베끼던 족보 사본의 남은 조각에 대한 기록", ev:3 }
+          ],
+          letterParas:[
+            "후대의 수사관에게.",
+            "나는 포도청 포교 강무혁. 이번에도 자네 시대의 땅에 빚을 지려 한다.",
+            "장대비 밤, 문중 족보 두루마리가 사라졌다. 서기는 선반에 올려뒀다 하고, 서고지기는 잠그기 전부터 없었다 한다. 비를 맞고 나갔다면 종이는 젖었어야 하니, 두루마리는 멀리 가지 못했을 터이다. 서고 뒤 광과, 축과, 기름종이와, 사본을 파 보아 주게."
+          ],
+          letterSign:"— 정조 19년 여름, 강무혁",
+          letterReply:"2026년, 옛 서씨 문중 서고 터로 추정되는 자리. 도시재생 발굴에서 서고 터와 등을 맞댄 광 터가 함께 드러났다. 서찰을 받은 형사 서지훈의 답은 짧았다. <b>“종이는 젖지 않았습니다. 멀리 안 갔다는 뜻이죠. 광부터 파 보죠.”</b>",
+          modern:{
+            era:"2026 · 현대 — 발굴과 기록",
+            img:null, imgAlt:"", caption:"",
+            lead:"유물을 하나씩 열어 감정을 확인하세요."
+          },
+          evidence:[
+            { icon:"軸", name:"광에서 나온 빈 두루마리 축", meta:"출토 위치 · 서고 뒤 광 터 바닥 아래", clueId:"c-axis",
+              body:"광 터 바닥 아래에서 두루마리의 <b>축만</b>이 나왔다. 종이는 축에서 잘려 나간 상태였다. 두루마리는 마을 밖으로 나간 것이 아니다 — <b>서고 바로 뒤 광으로 옮겨져 숨겨졌다</b>. 서고 앞 발자국이 광 쪽으로만 이어졌던 것과 정확히 겹친다." },
+            { icon:"紙", name:"기름종이 보자기", meta:"출토 위치 · 광 터 축이 묻힌 자리 곁", clueId:"c-oil",
+              body:"축 곁에서 기름을 먹인 종이 — <b>기름종이 보자기</b>가 함께 나왔다. 물이 스미지 않는 종이다. 장대비 밤에도 두루마리가 <b>젖지 않을 수 있었던 이유</b>다. 우연히 챙긴 물건이 아니다 — 범인은 비가 올 것을 알고 미리 준비했다." },
+            { icon:"鎖", name:"광 자물쇠", meta:"출토 위치 · 광 문 자리", clueId:"c-loftkey",
+              body:"광 자물쇠 어디에도 <b>부서진 흔적이 없다</b>. 광은 부서진 것이 아니라 <b>열쇠로 열렸다</b>. 그 열쇠를 가진 사람은 단 한 명 — 서기 서득룡. 자시에 광에서 새어 나온 등불빛은, 열쇠를 가진 사람의 것이었다." },
+            { icon:"譜", name:"고쳐 쓴 베낀 사본", meta:"조사 · 득룡 후손 소장 사본과 문중 기록 대조", clueId:"c-copy",
+              body:"후손이 보관해 온 베낀 사본을 문중 기록과 대조하자, 한 줄이 어긋나 있었다. 득룡의 할아버지가 <b>본줄기에 입적된 것처럼 고쳐 쓴</b> 대목이다. 그는 족보를 팔려 한 게 아니다 — 원본을 빼돌리고, <b>고쳐 쓴 사본으로 바꿔치기</b>하려 했다. 자기 집안의 뿌리 한 줄을 위해서." }
+          ],
+          timelineGame:{
+            events:[
+              { id:"t1", when:"해시 전", text:"득룡, 베끼는 동안 원본 두루마리를 빼돌려 기름종이에 싸다" },
+              { id:"t2", when:"해시", text:"봉수, 빈 선반을 보고도 서고 문을 잠그다" },
+              { id:"t3", when:"자시", text:"득룡, 광에 두루마리를 숨기고 사본을 손보다" },
+              { id:"t4", when:"인시", text:"빈 서고가 발견되다" }
+            ],
+            display:["t3","t1","t4","t2"],
+            good:"순서가 맞는다. 두루마리는 잠기기 전에 사라졌고, 비가 그친 뒤 광으로 옮겨졌다."
+          },
+          questions:[
+            { id:"q1", title:"두루마리는 언제 사라졌는가?", answer:"before",
+              options:[
+                { v:"after", t:"서고 문이 잠긴 뒤, 밤중에 누군가 들어와 가져갔다" },
+                { v:"before", t:"문이 잠기기 전 — 득룡이 베끼기를 하던 동안" },
+                { v:"dawn", t:"새벽, 발견되기 직전에 사라졌다" }
+              ],
+              wrong:{ "*":"Q1이 틀렸다. 봉수가 잠그기 전 본 선반을 떠올려 보라 — 두루마리는 문이 잠기기 전에 이미 없었다." } },
+            { id:"q2", title:"범인이 노린 것은?", answer:"forge",
+              options:[
+                { v:"sell", t:"두루마리를 팔아 돈을 버는 것" },
+                { v:"forge", t:"자기 집안의 입적 기록을 고친 사본으로 바꿔치기하는 것" },
+                { v:"burn", t:"문중 족보 자체를 없애는 것" }
+              ],
+              wrong:{ "*":"Q2가 틀렸다. 고쳐 쓴 사본의 한 줄을 다시 보라 — 범인이 원한 건 돈이 아니라, 고쳐진 기록이었다." } },
+            { id:"q3", title:"범인은 누구인가?", answer:"deuk",
+              options:[
+                { v:"bong", t:"봉수 — 서고지기" },
+                { v:"deuk", t:"서득룡 — 문중 서기" },
+                { v:"chun", t:"춘심 — 몸종" },
+                { v:"tae", t:"서태영 — 종손" }
+              ],
+              wrong:{
+                bong:"Q3이 틀렸다. 봉수의 진술은 모순을 밝혀낸 '기준'이 됐다. 거짓말을 한 사람은 따로 있다.",
+                chun:"Q3이 틀렸다. 춘심은 범인이 아니라 목격자다. 그녀가 본 광의 등불빛이 단서가 됐다.",
+                tae:"Q3이 틀렸다. 태영은 서고 열쇠는 가졌지만, 광 열쇠는 갖지 못했다. 광에 들어갈 수 있는 사람은 따로 있다."
+              } }
+          ],
+          hintDeduce:"수사 노트를 다시 열어 보라. 광 열쇠를 가진 사람과, 사본을 고쳐 쓴 사람은 같은 사람이다.",
+          ending:{
+            timeline:[
+              { when:"해시 전", sub:"밤 9시 전", what:"득룡은 베끼기를 하는 동안 원본 두루마리를 빼돌려, 미리 준비한 기름종이에 쌌다. 장대비가 와도 종이가 젖지 않게 하기 위해서였다." },
+              { when:"해시", sub:"밤 9~11시", what:"득룡은 '선반에 올려두고 나왔다'고 거짓말했다. 봉수는 빈 축걸이를 보고도 베끼느라 빼둔 줄로 알고 문을 잠갔다." },
+              { when:"자시", sub:"밤 11~1시", what:"비가 그친 뒤, 득룡은 광 열쇠로 광을 열고 두루마리를 바닥 아래 숨긴 뒤, 고쳐 쓴 사본을 마저 손봤다. 그 등불빛을 춘심이 봤다." },
+              { when:"인시", sub:"새벽 3~5시", what:"서고 문이 열리고 빈 선반이 발견됐다. 두루마리는 마을 밖에 있지 않았다 — 서고 바로 뒤, 광에 있었다." }
+            ],
+            letters:[
+              { from:"강무혁의 마지막 서찰 — 1795", text:"“득룡은 제 집안 한 줄을 고치려 문중의 뿌리를 베어내려 했다. 종이는 젖지 않았고, 그래서 거짓도 마르지 못했구나. 과거는 못 바꾼다 — 진실만 복원할 뿐이다.”" },
+              { from:"서지훈의 답장 — 2026", text:"“축은 광에서 나왔고, 사본의 한 줄은 고쳐 써 있었습니다. 포교님, 종이가 젖지 않은 이유 — 이쪽에서도 그대로 확인했습니다.”" }
+            ]
+          },
+          clues:{
+            "c-dry":      { era:"1795 · 조선", title:"비와 종이", text:"장대비 밤, 종이 두루마리가 사라졌다. 비를 맞고 나갔다면 젖었어야 한다 — 두루마리는 멀리 가지 못했을 것이다." },
+            "c-contra":   { era:"1795 · 조선", title:"밝혀낸 모순", text:"득룡은 두루마리를 선반에 올려두고 나왔다고 했지만, 봉수는 잠그기 전 선반에서 빈 축걸이만 봤다." },
+            "c-axis":     { era:"2026 · 현대", title:"광에서 나온 축", text:"두루마리의 축만 광 바닥 아래에 묻혀 있었다. 종이는 잘려 나갔다 — 두루마리는 광으로 옮겨졌다." },
+            "c-oil":      { era:"2026 · 현대", title:"기름종이 보자기", text:"물이 스미지 않는 기름종이 — 장대비에도 두루마리가 젖지 않은 이유. 미리 준비한 범행이다." },
+            "c-loftkey":  { era:"2026 · 현대", title:"광은 열쇠로 열렸다", text:"광 자물쇠에 부서진 흔적은 없다. 열쇠 소지자는 서기 득룡 한 사람뿐이다." },
+            "c-copy":     { era:"2026 · 현대", title:"고쳐 쓴 한 줄", text:"베낀 사본에서 득룡의 할아버지가 본줄기에 입적된 것처럼 고쳐 쓴 대목이 확인됐다." }
+          }
         }
         ];
+
+        /* =====================================================================
+           공개일(금요일) 자동 공개 로직 — №005부터 releaseDate로 적용
+           ---------------------------------------------------------------------
+           판정은 플레이어 기기의 로컬 날짜 기준이다. 로컬 날짜 문자열
+           (YYYY-MM-DD)이 releaseDate 이상이 되면 공개된 것으로 본다.
+           즉 공개일 당일 00:00(로컬)부터 자동으로 열린다.
+           №005 releaseDate는 "2026-12-11"이며, 이 로직은 12/11(금)
+           10:30경으로 예약된 봉인 해제·배포 일정을 바꾸지 않는다 —
+           그날 00:00부터 기기 날짜 기준으로 플레이 가능해지는 것이
+           자동 공개이고, 배포·공지 일정은 그대로 별도로 진행된다.
+           ===================================================================== */
+        function localDateKey(d){
+          var y = d.getFullYear();
+          var mo = d.getMonth() + 1; if (mo < 10) mo = "0" + mo;
+          var da = d.getDate(); if (da < 10) da = "0" + da;
+          return y + "-" + mo + "-" + da;
+        }
+        function todayKey(){ return localDateKey(new Date()); }
+        function isReleased(c){
+          if (!c || !c.releaseDate) return true;
+          return todayKey() >= c.releaseDate;
+        }
+        function isReleasedOn(c, dateKey){
+          if (!c || !c.releaseDate) return true;
+          return dateKey >= c.releaseDate;
+        }
+        function getReleasedCases(){ return CASE_DATA.filter(function(c){ return isReleased(c); }); }
+        function getSealedCases(){
+          return CASE_DATA.filter(function(c){ return !isReleased(c); }).slice().sort(function(a, b){
+            if (a.releaseDate === b.releaseDate) return a.no < b.no ? -1 : 1;
+            return a.releaseDate < b.releaseDate ? -1 : 1;
+          });
+        }
+        /* 플레이 가능한 사건만 기존 렌더링·진행 로직이 읽는 CASES에 담는다.
+           봉인 중인 사건은 SEALED_CASES로 분리해 예고 카드로만 표시한다. */
+        var CASES = getReleasedCases();
+        var SEALED_CASES = getSealedCases();
+        /* 검증용 노출 — 콘솔/테스트에서 날짜 판정을 코드로 확인할 수 있다 */
+        try {
+          window.GWEJJAG_EPISODES = {
+            data: CASE_DATA, released: CASES, sealed: SEALED_CASES,
+            today: todayKey(), isReleased: isReleased, isReleasedOn: isReleasedOn
+          };
+        } catch(e){}
 
         /* ---------- my records — saved on this device (localStorage) ----------
            On the deployed site (Vercel) records survive reloads and revisits.
@@ -1623,34 +1817,38 @@
             list.appendChild(card);
           });
 
-          /* 다음 사건 예고 — 준비 중 (비활성) */
-          var nextNo = String(CASES.length + 1);
-          while (nextNo.length < 3) nextNo = "0" + nextNo;
-          var coming = el("div", "card case-card coming");
-          coming.setAttribute("aria-disabled", "true");
-          coming.setAttribute("aria-label", "다음 사건 예고 — 준비 중");
-          var cTop = el("div", "cc-top");
-          cTop.appendChild(el("span", "cc-no", "사건 파일 № " + nextNo + " — 다음 사건 예고"));
-          var cBadge = el("span", "cc-status coming-badge", "준비 중");
-          cTop.appendChild(cBadge);
-          coming.appendChild(cTop);
-          coming.appendChild(el("h3", null, "제목 미공개"));
-          coming.appendChild(el("p", null, "아직 봉인이 풀리지 않은 서찰이다. 어떤 시대, 어떤 사건이 기다리고 있을까."));
-          var sealed = el("div", "cc-sealed");
-          var stamp = el("span", "cc-stamp", "봉인");
-          sealed.appendChild(stamp);
-          sealed.appendChild(el("span", "seal-icon", "✉"));
-          sealed.appendChild(el("p", "seal-title", "궤짝에 도착한 새 서찰"));
-          sealed.appendChild(el("p", "seal-sub", "개봉 준비 중 — 아직 열 수 없습니다"));
-          coming.appendChild(sealed);
-          coming.appendChild(el("p", "cc-meta", "새 사건은 매주 금요일에 열립니다. 다음 서찰을 기다려주세요."));
-          list.appendChild(coming);
+          /* 다음 사건 예고 — 공개일 전 사건은 봉인 예고 카드로 표시 (SEALED_CASES 전체를 순회) */
+          SEALED_CASES.forEach(function(draft){
+            var nextNo = draft.no;
+            while (nextNo.length < 3) nextNo = "0" + nextNo;
+            var coming = el("div", "card case-card coming");
+            coming.setAttribute("aria-disabled", "true");
+            coming.setAttribute("aria-label", "다음 사건 예고 — 공개 예정");
+            var cTop = el("div", "cc-top");
+            cTop.appendChild(el("span", "cc-no", "사건 파일 № " + nextNo + " — 다음 사건 예고"));
+            var cBadge = el("span", "cc-status coming-badge", "공개 예정");
+            cTop.appendChild(cBadge);
+            coming.appendChild(cTop);
+            coming.appendChild(el("h3", null, draft.caseName));
+            coming.appendChild(el("p", null, draft.hook || draft.sub));
+            coming.appendChild(el("p", "cc-meta", "「" + draft.caseName + "」 · " + draft.sub + " · 예상 " + draft.minutes + " · 난이도 " + draft.difficulty));
+            var sealed = el("div", "cc-sealed");
+            var stamp = el("span", "cc-stamp", "봉인");
+            sealed.appendChild(stamp);
+            sealed.appendChild(el("span", "seal-icon", "✉"));
+            sealed.appendChild(el("p", "seal-title", "궤짝에 도착한 새 서찰"));
+            sealed.appendChild(el("p", "seal-sub", "공개일에 봉인이 풀립니다"));
+            coming.appendChild(sealed);
+            coming.appendChild(el("p", "cc-meta", "새 사건은 매주 금요일에 열립니다. 다음 서찰을 기다려주세요."));
+            list.appendChild(coming);
+          });
         }
 
         /* =====================================================================
            CASE RENDERING — everything below is built from CASES[state.caseIdx]
            ===================================================================== */
         function startCase(idx){
+          if (!CASES[idx] || !isReleased(CASES[idx])) return;
           if (state && state.timerId) clearInterval(state.timerId);
           state = freshState(idx);
           $("#scoreMeta").textContent = "점수 100";
