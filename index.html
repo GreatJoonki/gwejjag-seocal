@@ -554,6 +554,51 @@
       .stmt-head .rl{ font-size:15px; font-weight:600; line-height:1.5; }
       body[data-era="joseon"] .stmt-head .rl{ color:var(--ink-soft); }
       body[data-era="modern"] .stmt-head .rl{ color:var(--ink-dsoft); }
+      /* suspect cards: square portrait + always-visible one-line summary */
+      .stmt{ transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+      .stmt-head.has-summary{ display:block; }
+      .stmt-top{ display:flex; align-items:center; gap:12px; }
+      .stmt-meta{ flex:1 1 auto; min-width:0; }
+      .portrait-wrap{
+        position:relative; flex:0 0 auto; width:64px; height:64px; border-radius:12px; overflow:hidden;
+        border:1.5px solid;
+      }
+      body[data-era="joseon"] .portrait-wrap{ border-color:var(--line); background:var(--paper2); }
+      body[data-era="modern"] .portrait-wrap{ border-color:var(--line-d); background:var(--charcoal2); }
+      .portrait-wrap .avatar{
+        width:100%; height:100%; border-radius:0; border:none; font-size:26px; animation:none;
+      }
+      .portrait-wrap img{
+        position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%;
+        image-rendering:pixelated; opacity:0; transition:opacity .3s ease;
+      }
+      .portrait-wrap img.is-loaded{ opacity:1; }
+      .stmt-summary{
+        position:relative; display:block; margin-top:13px; padding:10px 13px; border-radius:10px;
+        font-size:16px; font-weight:700; line-height:1.6; word-break:keep-all; overflow-wrap:break-word;
+        border:1px solid;
+      }
+      .stmt-summary::after{
+        content:""; position:absolute; top:-6px; left:27px; width:10px; height:10px;
+        transform:rotate(45deg); border-top:1px solid; border-left:1px solid; background:inherit;
+      }
+      body[data-era="joseon"] .stmt-summary{ background:var(--paper); border-color:var(--line); color:var(--ink); }
+      body[data-era="joseon"] .stmt-summary::after{ border-color:var(--line); }
+      body[data-era="modern"] .stmt-summary{ background:var(--charcoal2); border-color:var(--line-d); color:var(--paper-d); }
+      body[data-era="modern"] .stmt-summary::after{ border-color:var(--line-d); }
+      .stmt-summary.is-locked{ border-style:dashed; font-weight:600; }
+      body[data-era="joseon"] .stmt-summary.is-locked{ background:transparent; color:var(--ink-soft); }
+      body[data-era="modern"] .stmt-summary.is-locked{ background:transparent; color:var(--ink-dsoft); }
+      /* statement card picked in the contradiction match-up */
+      .stmt.contra-picked{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc), 0 10px 24px rgba(30,20,8,.16); }
+      body[data-era="joseon"] .stmt.contra-picked{ background:#f8ecda; }
+      body[data-era="modern"] .stmt.contra-picked{ background:#2a2e26; }
+      @media (max-width:560px){
+        .stmt-head.has-summary{ padding:14px; }
+        .portrait-wrap{ width:56px; height:56px; border-radius:10px; }
+        .stmt-summary{ font-size:15.5px; }
+        .stmt-summary::after{ left:23px; }
+      }
       .read-badge{ margin-left:auto; font-size:14.5px; font-weight:900; padding:4px 9px; border-radius:99px; border:1.5px solid currentColor; opacity:.92; white-space:nowrap; }
       .stmt.done .read-badge{ opacity:1; color:var(--ok); border-color:var(--ok); }
       .chev{ margin-left:8px; font-size:15px; opacity:.9; transition:transform .25s; }
@@ -576,7 +621,10 @@
       body[data-era="joseon"] .stmt-chip{ border-color:var(--line); background:var(--card); }
       body[data-era="modern"] .stmt-chip{ border-color:var(--line-d); background:var(--card-d); }
       .stmt-chip b{ font-weight:900; }
-      .stmt-chip.picked{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc) inset; }
+      .stmt-chip.picked{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc) inset, 0 6px 16px rgba(30,20,8,.16); }
+      body[data-era="joseon"] .stmt-chip.picked{ background:#f8ecda; }
+      body[data-era="modern"] .stmt-chip.picked{ background:#2a2e26; }
+      #chipList .stmt-chip.picked::before{ content:"✓ "; font-weight:900; color:var(--acc); }
       .stmt-chip small{ display:block; font-size:14.5px; font-weight:600; opacity:.9; margin-top:2px; }
       .feedback{ display:none; border-radius:12px; padding:14px 16px; font-size:17px; line-height:1.75; margin-top:14px; }
       .feedback.show{ display:block; animation:fadeUp .3s ease both; }
@@ -1669,12 +1717,16 @@
           },
           statements:[
             { key:"deok", initial:"덕", name:"덕이", role:"몸종 · 17세 — 신부를 마지막까지 모신 아이",
+            summary:"해시 무렵, 규방에서 신부가 예물 함을 열어 비녀를 꺼내 보았다.",
               quote:"“해시가 지날 무렵, 아씨께 미음을 올렸습니다.<br>아씨께선 규방 책상 옆 <b>예물 함을 열어 비녀를 꺼내 꽂아 보시며</b>, '내일이면 이 집을 떠난다'고 하셨지요.<br>자시쯤 다시 앞을 지날 땐 등불이 꺼져 있어, 일찍 주무시는 줄로만 알았습니다.”" },
             { key:"choi", initial:"최", name:"최만식", role:"신랑댁 집사 · 42세 — 예물 함을 실어 나른 사람",
+            summary:"해시에 예물 함을 안방 큰 궤짝에 넣고 자물쇠를 채웠다.",
               quote:"“예물 함은 해시에 이 사람이 직접 <b>안방 큰 궤짝에 넣고 자물쇠를 채웠습니다</b>.<br>궤짝 열쇠는 윤 대감 나리와 이 사람, 둘만 갖고 있지요.<br>그 뒤로는 쥐 한 마리도 함을 열 수 없었습니다. 규방에는 얼씬도 하지 않았습니다.”" },
             { key:"yoon", initial:"윤", name:"윤치수", role:"작은아버지 · 45세 — 이 혼사를 끝까지 반대한 사람",
+            summary:"그날 밤 자정이 넘도록 북촌 주막에서 술을 마셨다.",
               quote:"“그래, 나는 이 혼사가 탐탁지 않았다.<br>하지만 그날 밤 나는 북촌 어귀 주막에서 자정이 넘도록 술을 마셨다. 주막 주인이 다 봤다.<br>조카를 해코지할 생각은 꿈에도 없었다.”" },
             { key:"lee", initial:"이", name:"이 생원", role:"신랑 · 22세 — 이 참판 댁 장남",
+            summary:"혼례 전날 신부를 만나지 않았고, 종일 집에서 글을 읽었다.",
               quote:"“혼례 전날 신부의 얼굴을 보는 것은 예가 아닙니다. 종일 집에서 글을 읽었고, 소혜 낭자의 일은 이튿날 새벽에야 들었습니다.<br>…다만 한 가지는 걸립니다. 보름 전 장터에서, 낭자가 서당 훈장의 아들과 말을 나누는 것을 본 적이 있습니다. 그뿐입니다.”" }
           ],
           chips:[
@@ -1809,12 +1861,16 @@
           },
           statements:[
             { key:"sun", initial:"순", name:"순돌", role:"점원 · 19세 — 창고 문을 잠근 아이",
+            summary:"해시에 창고를 비운 채 잠갔고, 그 뒤 들어간 사람은 없다.",
               quote:"“창고 문을 잠그는 건 제 일입니다. 그날도 해시 정각에 <b>창고를 비운 채로 자물쇠를 채우고</b> 나왔습니다.<br>그 뒤로 창고에 간 사람은 아무도 없습니다. 아궁이에 불을 땔 리도 없고요.”" },
             { key:"gwak", initial:"곽", name:"곽칠", role:"배달꾼 · 31세 — 새벽마다 약재를 나르는 사람",
+            summary:"자정께 창고 굴뚝에서 연기와 약 달이는 냄새가 났다.",
               quote:"“자정께 약방 앞을 지나는데, 창고 굴뚝에서 <b>연기가 나고 약 달이는 냄새</b>가 났습니다.<br>누군가 안에 있었던 게지요. 전 그저 지나쳤을 뿐, 창고에 들어간 적은 없습니다.”" },
             { key:"bae", initial:"배", name:"배만수", role:"주인의 동생 · 47세 — 약방 살림을 함께 보는 사람",
+            summary:"그날 밤 일찍 집에 들어와 잤다.",
               quote:"“형님과는 사이가 좋습니다. 그날 밤엔 일찍 집에 들어와 잤습니다.<br>창고 열쇠야 갖고 있지만, 형님 물건에 손댈 이유가 없습니다. 녹용값이 얼만데, 제가 왜 그런 짓을 합니까.”" },
             { key:"han", initial:"한", name:"한 의원", role:"단골 의원 · 58세 — 주인에게 약을 처방하는 사람",
+            summary:"그날 밤 약방에 가지 않았고, 사흘 전 잠이 깊어지는 약재를 처방했다.",
               quote:"“그날 밤 나는 약방에 간 적이 없다.<br>다만 사흘 전, 주인에게 잠이 깊어지는 약재를 처방한 일은 있다. 불면이 심하다고 해서.<br>…그 약재를 누가 어떻게 썼는지는 나는 모른다.”" }
           ],
           chips:[
@@ -1948,12 +2004,16 @@
           },
           statements:[
             { key:"bok", initial:"복", name:"복돌", role:"창고지기 노인 · 밤마다 창고를 잠그는 사람",
+            summary:"해시에 창고 문을 잠그고 열쇠를 주인 방에 걸어뒀다.",
               quote:"“해시(밤 9시)에 <b>창고 문을 잠갔다</b>.<br>열쇠는 <b>주인 방에 걸어뒀다</b>.”" },
             { key:"jo", initial:"조", name:"조만석", role:"객주 주인 · 장부가 타면 받을 돈을 못 받는 사람",
+            summary:"열쇠는 밤새 내 방에 있었고, 창고에 간 사람은 없다.",
               quote:"“<b>열쇠는 밤새 내 방에 있었다</b>.<br>창고에 간 사람은 없다.”" },
             { key:"han", initial:"한", name:"한득수", role:"장사에 실패한 상인 · 장부에 빚 300냥이 적힌 사람",
+            summary:"해시에 집에 돌아가 바로 잤고, 창고 근처엔 가지 않았다.",
               quote:"“해시엔 <b>집에 돌아가 바로 잤다</b>.<br><b>창고 근처엔 가지도 않았다</b>.”" },
             { key:"sun", initial:"순", name:"순이", role:"객주 점원 · 등불 기름을 나르는 아이",
+            summary:"해시 무렵, 창고 뒤 우물에서 등불 기름 냄새 나는 손을 씻는 득수를 봤다.",
               quote:"“해시 무렵, <b>창고 뒤 우물에서 본 사람이 있다</b>.<br><b>득수 아저씨가 등불 기름 냄새 나는 손을 씻고 있었다</b>.”" }
           ],
           chips:[
@@ -2086,12 +2146,16 @@
           },
           statements:[
             { key:"yun", initial:"윤", name:"윤서방", role:"빙고 관리 · 열쇠를 맡은 사람",
+            summary:"열쇠는 허리춤에서 떠난 적 없고, 문은 해시부터 아침까지 잠겨 있었다.",
               quote:"“열쇠는 <b>내 허리춤에서 한 번도 떠난 적 없다</b>.<br><b>문은 해시부터 아침까지 잠겨 있었다</b>.”" },
             { key:"ma", initial:"마", name:"마당쇠", role:"얼음 배달꾼 · 수레를 모는 사람",
+            summary:"해시에 빈 수레를 몰고 나간 뒤로는 창고에 간 적 없다.",
               quote:"“<b>해시에 빈 수레를 몰고 나간 게 전부</b>다.<br><b>그 뒤로는 창고에 간 적 없다</b>.”" },
             { key:"ok", initial:"옥", name:"옥분", role:"근처 주막 주인 · 그날 밤 소리를 들은 사람",
+            summary:"자시 무렵, 창고 쪽에서 수레 소리가 또 났다.",
               quote:"“해시에 나간 수레는 <b>분명 비어 있었다</b>.<br>그런데 <b>자시 무렵, 창고 쪽에서 수레 소리가 또 났다</b>.”" },
             { key:"chil", initial:"칠", name:"칠성", role:"창고지기 · 피해자",
+            summary:"자시에 물 떨어지는 소리에 깨서 나갔다가 누군가와 몸싸움을 했다.",
               quote:"“<b>자시에 물 떨어지는 소리에 깨서 나갔다</b>가, 누군가와 <b>몸싸움</b>을 했다.<br>얼굴은 못 봤다.”" }
           ],
           chips:[
@@ -2224,12 +2288,16 @@
           },
           statements:[
             { key:"deuk", initial:"득", name:"서득룡", role:"문중 서기 · 38세 — 족보를 새로 베끼던 사람",
+            summary:"해시에 두루마리를 선반에 도로 올려두고 서고를 나왔다.",
               quote:"“해시 정각까지 족보 베끼기를 했습니다.<br>마치고는 <b>두루마리를 선반에 도로 올려두고</b> 서고를 나왔지요.<br>큰 비를 맞으며 집으로 가서, 젖은 옷을 갈아입고 잤습니다.”" },
             { key:"bong", initial:"봉", name:"봉수", role:"서고지기 노인 · 62세 — 밤마다 서고를 잠그는 사람",
+            summary:"문을 잠그기 전 선반엔 두루마리가 없고 빈 축걸이만 있었다.",
               quote:"“득룡이가 나온 뒤, 문을 잠그기 전에 선반을 확인했습니다.<br>두루마리가 걸려 있어야 할 자리엔 <b>빈 축걸이만</b> 있었습니다.<br>베끼느라 잠깐 빼둔 줄로만 알았지요. 그 뒤 문은 아침까지 잠겨 있었습니다.”" },
             { key:"chun", initial:"춘", name:"춘심", role:"몸종 · 20세 — 그날 밤 광의 불빛을 본 사람",
+            summary:"자시 무렵, 서고 뒤 광에서 등불빛이 새어 나왔다.",
               quote:"“자시 무렵 물을 길으러 나갔는데, 비는 이미 그쳐 있었습니다.<br>서고 뒤 <b>광에서 등불빛</b>이 새어 나왔어요. 누군가 안에 있었습니다.<br>무서워서 가까이 가지는 못했습니다.”" },
             { key:"tae", initial:"태", name:"서태영", role:"문중 종손 · 24세 — 서고 열쇠를 가진 또 한 사람",
+            summary:"광 열쇠는 득룡 형님만 갖고 있고, 자신은 광에 간 적이 없다.",
               quote:"“그날 밤 저는 사랑채에서 글을 읽었습니다.<br>서고 열쇠야 갖고 있지만, 광 열쇠는 득룡 형님만 갖고 있습니다.<br>저는 광에 간 적이 없습니다.”" }
           ],
           chips:[
@@ -2363,12 +2431,16 @@
           },
           statements:[
             { key:"park", initial:"박", name:"박돌쇠", role:"수문지기 · 45세 — 밤새 시험장 문을 지킨 사람",
+            summary:"해시에 문을 잠근 뒤, 들어간 사람은 아무도 없다.",
               quote:"“해시에 문을 잠그고 새벽까지 문 앞을 떠나지 않았습니다.<br><b>들어간 사람은 아무도 없습니다.</b><br>문은 아침 개봉 때까지 잠겨 있었습니다.”" },
             { key:"lee", initial:"이", name:"이참봉", role:"감시관 · 52세 — 자정 순찰을 돈 사람",
+            summary:"자정 순찰 때 상자 방에 촛불이 켜져 있었지만, 봉인은 그대로였다.",
               quote:"“자정 순찰 때 상자 방 촛불이 켜져 있었습니다.<br>확인해 보니 <b>답안 상자 봉인은 그대로</b>였습니다.<br>그래서 별일 아닌 줄 알고 지나쳤지요.”" },
             { key:"yoon", initial:"윤", name:"윤치원", role:"수험생 · 27세 — 장원 후보로 꼽히던 유생",
+            summary:"상자 속 답안지는 자기 글씨가 아니다.",
               quote:"“답안지는 내가 직접 써서 제출했습니다.<br><b>내 글씨는 내가 압니다.</b><br>상자 속 답안지는 내 것이 아닙니다.”" },
             { key:"kim", initial:"김", name:"김복순", role:"서리 · 34세 — 새벽 종이 소리를 들은 사람",
+            summary:"새벽 3시쯤 복도 끝 방에서 종이 넘기는 소리와 촛불빛이 있었다.",
               quote:"“새벽 3시쯤 복도 끝 방에서 <b>종이 넘기는 소리</b>가 들렸습니다.<br>문틈으로 촛불이 새어 나왔어요.<br>감시관 어른이 순찰 중이신 줄로만 알았습니다.”" }
           ],
           chips:[
@@ -3249,16 +3321,36 @@
             var card = el("div", "card stmt" + (si > 0 ? " locked-step" : ""));
             card.setAttribute("data-stmt-card", s.key);
             card.setAttribute("data-stmt-idx", String(si));
-            var head = el("button", "stmt-head"); head.type = "button";
+            var head = el("button", "stmt-head has-summary"); head.type = "button";
             head.setAttribute("aria-expanded", "false");
-            head.appendChild(el("span", "avatar", s.initial));
-            var nmWrap = el("span");
+            var top = el("span", "stmt-top");
+            /* portrait-001-1.jpg ~ portrait-005-4.jpg sit next to index.html at
+               deploy time (case no. - suspect order). №006 has no portraits yet,
+               and a missing file falls back to the initial avatar underneath. */
+            var portrait = el("span", "portrait-wrap");
+            portrait.appendChild(el("span", "avatar", s.initial));
+            if (c.id !== "006"){
+              var pImg = el("img");
+              pImg.alt = s.name + " 초상";
+              pImg.loading = "lazy";
+              pImg.decoding = "async";
+              pImg.addEventListener("load", function(){ pImg.classList.add("is-loaded"); });
+              pImg.addEventListener("error", function(){ pImg.remove(); });
+              pImg.src = "portrait-" + c.id + "-" + (si + 1) + ".jpg";
+              portrait.appendChild(pImg);
+            }
+            top.appendChild(portrait);
+            var nmWrap = el("span", "stmt-meta");
             nmWrap.appendChild(el("span", "nm", s.name));
             nmWrap.appendChild(document.createElement("br"));
             nmWrap.appendChild(el("span", "rl", s.role));
-            head.appendChild(nmWrap);
-            head.appendChild(el("span", "read-badge", "미열람"));
-            head.appendChild(el("span", "chev", "▾"));
+            top.appendChild(nmWrap);
+            top.appendChild(el("span", "read-badge", "미열람"));
+            top.appendChild(el("span", "chev", "▾"));
+            head.appendChild(top);
+            /* one-line summary strip — locked until the statement is read */
+            var summary = el("span", "stmt-summary is-locked", "아직 듣지 못한 진술입니다.");
+            head.appendChild(summary);
             var body = el("div", "stmt-body");
             var q = el("p", "quote"); q.innerHTML = s.quote;
             body.appendChild(q);
@@ -3270,6 +3362,8 @@
                 state.readStmts[s.key] = true;
                 card.classList.add("done");
                 $(".read-badge", card).textContent = "열람 완료";
+                summary.classList.remove("is-locked");
+                summary.textContent = "“" + (s.summary || "") + "”";
                 /* 한 장씩 — 방금 읽은 진술의 다음 카드가 차례로 열린다 */
                 var next = $('#stmtList .stmt[data-stmt-idx="' + (si + 1) + '"]');
                 if (next && next.classList.contains("locked-step")){
@@ -3286,6 +3380,7 @@
           c.chips.forEach(function(ch){
             var b = el("button", "stmt-chip"); b.type = "button";
             b.setAttribute("data-chip", ch.v);
+            b.setAttribute("data-who", ch.who);
             var bold = el("b", null, ch.who);
             b.appendChild(bold);
             b.appendChild(document.createTextNode(" — " + ch.text));
@@ -3310,15 +3405,27 @@
           updateJoseonGate();
         }
         var picked = [];
+        /* picked contradiction chips also mark the matching statement card(s) */
+        function refreshContraCardMarks(){
+          var names = {};
+          $$("#chipList .stmt-chip.picked").forEach(function(ch){
+            names[ch.getAttribute("data-who")] = true;
+          });
+          cur().statements.forEach(function(s){
+            var card = $('#stmtList .stmt[data-stmt-card="' + s.key + '"]');
+            if (card) card.classList.toggle("contra-picked", !!names[s.name]);
+          });
+        }
         function toggleChip(v, chipEl){
           var i = picked.indexOf(v);
-          if (i >= 0){ picked.splice(i,1); chipEl.classList.remove("picked"); return; }
+          if (i >= 0){ picked.splice(i,1); chipEl.classList.remove("picked"); refreshContraCardMarks(); return; }
           if (picked.length >= 2){
             var first = picked.shift();
             var old = $('#chipList .stmt-chip[data-chip="'+first+'"]');
             if (old) old.classList.remove("picked");
           }
           picked.push(v); chipEl.classList.add("picked");
+          refreshContraCardMarks();
         }
         function updateJoseonGate(){
           if (!state) return;
