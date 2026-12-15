@@ -55,9 +55,9 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
     <style>
       :root{
-        --paper:#f3ead6; --paper2:#eadfc6; --card:#fbf6ea; --ink:#2b2118; --ink-soft:#5d4f3d;
+        --paper:#f3ead6; --paper2:#eadfc6; --card:#fbf6ea; --ink:#2b2118; --ink-soft:#43331f;
         --line:#d8c9a6; --vermillion:#b3402a; --vermillion-ink:#ffffff;
-        --charcoal:#14161c; --charcoal2:#1d2027; --card-d:#22252e; --paper-d:#ece5d3; --ink-dsoft:#a9a294;
+        --charcoal:#14161c; --charcoal2:#1d2027; --card-d:#22252e; --paper-d:#ece5d3; --ink-dsoft:#c9c1ab;
         --line-d:#3a3e4a; --amber:#e8a33d; --amber-ink:#1c1503;
         --danger:#c0392b; --ok:#2e7d4f;
         --acc:#b3402a; --acc-ink:#ffffff;
@@ -65,7 +65,7 @@
       *{ box-sizing:border-box; }
       html{ -webkit-text-size-adjust:100%; }
       body{
-        margin:0; font-family:"Noto Sans KR", system-ui, sans-serif; font-size:17.5px; line-height:1.75;
+        margin:0; font-family:"Noto Sans KR", system-ui, sans-serif; font-size:17.5px; line-height:1.8;
         transition:background-color .6s ease, color .6s ease;
       }
       body[data-era="joseon"]{ background:var(--paper); color:var(--ink); --acc:var(--vermillion); --acc-ink:var(--vermillion-ink); }
@@ -94,7 +94,7 @@
       body[data-era="joseon"] .progress{ background:var(--paper2); }
       body[data-era="modern"] .progress{ background:var(--charcoal2); }
       .progress > i{ display:block; height:100%; width:4%; background:var(--acc); border-radius:99px; transition:width .6s ease; }
-      .hud-meta{ font-size:14.5px; font-weight:700; white-space:nowrap; opacity:.85; }
+      .hud-meta{ font-size:14.5px; font-weight:700; white-space:nowrap; }
       .hud-btn{
         border:1.5px solid currentColor; background:transparent; color:inherit; border-radius:10px;
         padding:7px 13px; font-weight:800; font-size:16px; display:inline-flex; align-items:center; gap:6px;
@@ -105,21 +105,21 @@
       .screen{ display:none; padding-top:26px; }
       .screen.active{ display:block; animation:fadeUp .45s ease both; }
       @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;} }
-      .era-tag{ font-size:14.5px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+      .era-tag{ font-size:15px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
       body[data-era="joseon"] .era-tag{ color:var(--vermillion); }
       body[data-era="modern"] .era-tag{ color:var(--amber); }
       h2.screen-title{ font-family:"Noto Serif KR", serif; font-size:30px; font-weight:900; margin:6px 0 10px; line-height:1.3; }
       body[data-era="modern"] h2.screen-title{ font-family:"Noto Sans KR", sans-serif; }
-      .lead{ font-size:18px; margin:0 0 18px; line-height:1.75; }
+      .lead{ font-size:18px; font-weight:500; margin:0 0 18px; line-height:1.82; word-break:keep-all; overflow-wrap:break-word; }
       body[data-era="joseon"] .lead{ color:var(--ink-soft); }
       body[data-era="modern"] .lead{ color:var(--ink-dsoft); }
-      p.body-txt{ font-size:18px; margin:0 0 12px; line-height:1.75; }
+      p.body-txt{ font-size:18px; margin:0 0 12px; line-height:1.85; word-break:keep-all; overflow-wrap:break-word; }
 
       /* ---------- Home: case files ---------- */
       #s-home{ padding-top:12px; }
       .home-head{ padding-top:2px; }
       .home-head .game-title{ margin:0 0 2px; }
-      .home-head .lead{ font-size:16px; margin:0 0 10px; line-height:1.6; }
+      .home-head .lead{ font-size:17px; margin:0 0 10px; line-height:1.68; }
       .today-banner{
         border-radius:16px; padding:20px; margin-bottom:16px; color:#f5ecd7;
         background:linear-gradient(135deg, #33241a 0%, #59331f 58%, #7a3b21 100%);
@@ -127,7 +127,7 @@
       }
       .today-banner .tb-tag{ font-size:14px; font-weight:900; letter-spacing:.14em; color:#f0b269; margin:0 0 6px; }
       .today-banner h2{ font-family:"Noto Serif KR", serif; font-size:27px; font-weight:900; margin:0 0 6px; line-height:1.3; }
-      .today-banner p{ font-size:16.5px; margin:0 0 14px; opacity:.88; }
+      .today-banner p{ font-size:17px; margin:0 0 14px; line-height:1.7; }
       .today-banner .btn{ background:var(--amber); color:var(--amber-ink); width:auto; margin-top:0; padding:11px 20px; }
       /* ---------- Quick start (home top) ---------- */
       .quick-start{
@@ -137,12 +137,12 @@
       }
       .quick-start .qs-tag{ font-size:14px; font-weight:900; letter-spacing:.12em; color:#f0b269; margin:0 0 6px; }
       .quick-start .qs-hook{ font-family:"Noto Serif KR", serif; font-size:24px; font-weight:900; line-height:1.4; margin:0 0 6px; }
-      .quick-start .qs-meta{ font-size:15px; margin:0 0 12px; opacity:.88; line-height:1.6; }
+      .quick-start .qs-meta{ font-size:15.5px; margin:0 0 12px; line-height:1.65; }
       .quick-start .qs-btn{
         background:var(--amber); color:var(--amber-ink); width:100%; margin-top:0;
         padding:13px 18px; font-size:19px; border-radius:12px; min-height:3.1rem;
       }
-      .quick-start .qs-note{ font-size:14px; margin:8px 0 0; opacity:.7; text-align:center; line-height:1.55; }
+      .quick-start .qs-note{ font-size:15px; margin:8px 0 0; opacity:.92; text-align:center; line-height:1.55; }
       /* ---------- Challenge banner (record link visitor) ---------- */
       .challenge-banner{
         position:relative; border-radius:16px; padding:20px; margin-bottom:16px; color:#f5ecd7;
@@ -161,7 +161,7 @@
       details.rule-card .memo{ margin-top:10px; }
       details.rule-card{ padding:12px 14px; }
       .flow-strip{
-        font-size:16px; font-weight:800; text-align:center; letter-spacing:.02em;
+        font-size:16.5px; font-weight:800; text-align:center; letter-spacing:.02em;
         padding:9px 12px; border-radius:99px; border:1.5px dashed; margin:0 0 14px;
       }
       body[data-era="joseon"] .flow-strip{ border-color:var(--line); color:var(--ink-soft); background:var(--card); }
@@ -169,7 +169,7 @@
       .records{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:8px; }
       .records .rec{ text-align:center; padding:9px 6px 8px; }
       .records .rec b{ display:block; font-family:"Noto Serif KR", serif; font-size:21.5px; font-weight:900; line-height:1.15; }
-      .records .rec span{ font-size:14px; font-weight:700; opacity:.65; }
+      .records .rec span{ font-size:14.5px; font-weight:700; opacity:.88; }
       .case-card{ width:100%; text-align:left; display:block; margin-bottom:10px; padding:16px 15px 14px; color:inherit; }
       .case-card .cc-main{ display:flex; gap:13px; align-items:flex-start; }
       .case-card .cc-thumb{ flex:0 0 92px; width:92px; height:92px; border-radius:10px; overflow:hidden; background:#0d1017; border:1px solid rgba(0,0,0,.16); }
@@ -178,19 +178,19 @@
       .case-card .cc-body{ flex:1 1 auto; min-width:0; }
       .case-card .cc-top{ display:flex; align-items:center; gap:6px; flex-wrap:nowrap; }
       .case-card .cc-no{ font-size:14px; font-weight:900; letter-spacing:.06em; color:var(--acc); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .case-card .cc-status{ margin-left:auto; flex:0 0 auto; font-size:14px; font-weight:900; padding:3px 8px; border-radius:99px; border:1.5px solid currentColor; opacity:.55; white-space:nowrap; }
+      .case-card .cc-status{ margin-left:auto; flex:0 0 auto; font-size:14px; font-weight:900; padding:3px 8px; border-radius:99px; border:1.5px solid currentColor; opacity:.88; white-space:nowrap; }
       .case-card .cc-status.solved{ opacity:1; color:var(--ok); border-color:var(--ok); }
       .case-card h3{ font-family:"Noto Serif KR", serif; font-size:21px; font-weight:900; margin:4px 0 3px; line-height:1.35; }
-      .case-card p{ font-size:16px; margin:0; opacity:.78; line-height:1.6; }
-      .case-card .cc-hook{ font-size:16px; line-height:1.6; opacity:.82; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
-      .case-card .cc-meta{ font-size:14px; font-weight:700; margin-top:5px; opacity:.75; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .case-card p{ font-size:17px; margin:0; line-height:1.65; }
+      .case-card .cc-hook{ font-size:17px; line-height:1.58; margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
+      .case-card .cc-meta{ font-size:14.5px; font-weight:700; margin-top:5px; opacity:.92; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .case-card .cc-footer{ display:flex; align-items:center; gap:8px; margin-top:9px; }
       .case-card .cc-record{ display:flex; align-items:center; gap:6px; flex-wrap:nowrap; font-size:14.5px; line-height:1.35; min-width:0; flex:1 1 auto; overflow:hidden; }
       .case-card .cc-record-chip{ display:inline-flex; align-items:center; gap:4px; font-size:14px; font-weight:900; line-height:1.3; padding:3px 8px; border-radius:999px; white-space:nowrap; }
       body[data-era="joseon"] .cc-record-chip{ background:var(--paper2); color:var(--vermillion); border:1px solid var(--line); }
       body[data-era="modern"] .cc-record-chip{ background:var(--charcoal2); color:var(--amber); border:1px solid var(--line-d); }
-      .case-card .cc-record-detail{ font-size:14px; font-weight:700; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .case-card .cc-record.empty{ font-size:14px; font-weight:600; opacity:.58; }
+      .case-card .cc-record-detail{ font-size:14.5px; font-weight:700; opacity:.92; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .case-card .cc-record.empty{ font-size:14.5px; font-weight:600; opacity:.85; }
       .case-card .cc-start{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; background:var(--acc); color:var(--acc-ink); font-size:16px; font-weight:900; line-height:1; padding:11px 15px; border-radius:999px; white-space:nowrap; box-shadow:0 4px 10px rgba(30,20,8,.18); }
       /* legacy best-box kept hidden if any cached markup remains */
       .case-card .cc-best{ display:none; }
@@ -199,7 +199,7 @@
         .case-card .cc-start{ padding:10px 13px; font-size:15.5px; }
       }
       .update-note{
-        display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; line-height:1.45;
+        display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700; line-height:1.5;
         padding:7px 10px; border-radius:9px; margin-bottom:10px; border:1px dashed;
       }
       body[data-era="joseon"] .update-note{ background:var(--card); border-color:var(--line); color:var(--ink-soft); }
@@ -406,12 +406,12 @@
       body.at-home .rec-row{ background:var(--card-d); border-color:var(--line-d); }
       .rec-row .rec-row-main{ flex:1 1 auto; min-width:0; }
       .rec-row .rec-row-name{ font-weight:900; font-size:17px; margin:0; line-height:1.4; }
-      .rec-row .rec-row-sub{ font-size:14.5px; margin:1px 0 0; opacity:.72; line-height:1.5; }
+      .rec-row .rec-row-sub{ font-size:15px; margin:1px 0 0; opacity:.9; line-height:1.55; }
       .rec-row .cc-record-chip{ flex:0 0 auto; }
       .records-reset-row{
         display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;
       }
-      .records-reset-row .rr-note{ font-size:14px; font-weight:600; opacity:.6; }
+      .records-reset-row .rr-note{ font-size:14.5px; font-weight:600; opacity:.88; }
 
       /* ---------- Cover ---------- */
       .cover{ padding-top:18px; }
@@ -424,14 +424,25 @@
         image-rendering:pixelated;
       }
       /* ---------- In-game pixel art cuts (capped height so they never push the text away) ---------- */
-      .scene-cut{ margin:0 0 16px; }
+      .scene-cut{ margin:0 0 18px; }
+      /* 4/3 scene box: the portrait Joseon interrogation video (720x1280)
+         shows both figures instead of a face-filling banner crop, and the
+         landscape modern video / posters share the same box. No drop shadow
+         on the media — it used to spill over the caption below. */
       .scene-cut img{
-        width:100%; height:190px; object-fit:cover; object-position:center 38%;
+        width:100%; height:auto; aspect-ratio:4/3; max-height:460px;
+        object-fit:cover; object-position:center 30%;
         border-radius:14px; background:#0d1017; border:1px solid #232733;
-        box-shadow:0 10px 24px rgba(10,12,20,.32); image-rendering:pixelated;
+        image-rendering:pixelated;
       }
-      .scene-cut.banner img{ height:150px; object-position:center 30%; }
-      .scene-cut figcaption{ font-size:14.5px; margin-top:7px; opacity:.72; font-weight:600; }
+      #s-joseon .scene-cut img{ object-position:center 28%; }
+      #s-modern .scene-cut img{ object-position:center; }
+      .scene-cut.banner img{ aspect-ratio:16/9; max-height:300px; object-position:center 32%; }
+      .scene-cut figcaption{
+        position:relative; z-index:2;
+        font-size:15.5px; margin-top:11px; font-weight:700; line-height:1.6;
+        word-break:keep-all; overflow-wrap:break-word;
+      }
       /* ---------- One-at-a-time statement flow ---------- */
       .locked-step{ display:none !important; }
       .just-revealed{ animation:fadeUp .45s ease both; }
@@ -451,7 +462,7 @@
       .duo .card{ height:100%; }
       .duo .who{ font-weight:900; font-size:17.5px; margin:0 0 2px; }
       .duo .role{ font-size:14.5px; font-weight:700; margin:0 0 8px; }
-      .duo p{ font-size:16px; margin:0; line-height:1.7; }
+      .duo p{ font-size:17px; margin:0; line-height:1.75; }
       .howto{ margin:18px 0; padding:0; list-style:none; counter-reset:step; }
       .howto li{ display:flex; gap:12px; margin-bottom:10px; font-size:17px; align-items:flex-start; }
       .howto .n{ flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper); font-weight:900; font-size:15px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
@@ -471,16 +482,16 @@
       .btn-ghost{ background:transparent; }
       body[data-era="joseon"] .btn-ghost{ border-color:var(--line); color:var(--ink-soft); }
       body[data-era="modern"] .btn-ghost{ border-color:var(--line-d); color:var(--ink-dsoft); }
-      .btn[disabled]{ opacity:.38; cursor:not-allowed; }
+      .btn[disabled]{ opacity:.55; cursor:not-allowed; }
       .btn-small{ padding:9px 16px; font-size:16px; border-radius:10px; width:auto; margin-top:0; }
       .btn-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
       .btn-row .btn{ margin-top:0; }
-      .gate-note{ font-size:15px; margin-top:10px; text-align:center; font-weight:600; }
+      .gate-note{ font-size:15.5px; margin-top:11px; text-align:center; font-weight:700; line-height:1.65; word-break:keep-all; overflow-wrap:break-word; }
       body[data-era="joseon"] .gate-note{ color:var(--ink-soft); }
       body[data-era="modern"] .gate-note{ color:var(--ink-dsoft); }
       figure{ margin:0 0 18px; }
       figure img{ border-radius:14px; border:1px solid rgba(0,0,0,.2); }
-      figcaption{ font-size:14.5px; margin-top:8px; }
+      figcaption{ font-size:15.5px; font-weight:700; line-height:1.6; margin-top:10px; }
       body[data-era="joseon"] figcaption{ color:var(--ink-soft); }
       body[data-era="modern"] figcaption{ color:var(--ink-dsoft); }
 
@@ -494,18 +505,22 @@
       body[data-era="modern"] .brief-tabs{ border-color:var(--line-d); background:var(--charcoal2); }
       .brief-tab{
         border:none; background:transparent; color:inherit; border-radius:999px;
-        padding:9px 10px; font-size:17px; font-weight:900; line-height:1.2; opacity:.62; min-height:2.6rem;
+        padding:9px 10px; font-size:17px; font-weight:900; line-height:1.2; opacity:.85; min-height:2.6rem;
       }
       .brief-tab.is-active{ background:var(--acc); color:var(--acc-ink); opacity:1; box-shadow:0 4px 12px rgba(30,20,8,.18); }
       #s-briefing .screen-title{ font-size:28px; margin:4px 0 10px; }
-      .brief-paras p.body-txt{ font-size:18px; line-height:1.78; margin:0 0 10px; }
+      .brief-paras p.body-txt{ font-size:18px; line-height:1.85; margin:0 0 10px; }
       .brief-paras p.body-txt:last-child{ margin-bottom:0; }
       .brief-start{ margin-top:16px; }
-      .brief-hint{ font-size:14.5px; font-weight:600; text-align:center; margin:10px 0 0; opacity:.62; }
-      .brief-record-note{ font-size:16px; margin:0 0 12px; opacity:.78; line-height:1.65; }
+      .brief-hint{ font-size:15px; font-weight:600; text-align:center; margin:10px 0 0; line-height:1.65; }
+      body[data-era="joseon"] .brief-hint{ color:var(--ink-soft); }
+      body[data-era="modern"] .brief-hint{ color:var(--ink-dsoft); }
+      .brief-record-note{ font-size:17px; margin:0 0 12px; line-height:1.75; }
+      body[data-era="joseon"] .brief-record-note{ color:var(--ink-soft); }
+      body[data-era="modern"] .brief-record-note{ color:var(--ink-dsoft); }
       #panelRecord .card{ margin-bottom:12px; }
       #panelRecord figure{ margin-bottom:12px; }
-      #panelRecord figure img{ width:100%; height:150px; object-fit:cover; }
+      #panelRecord figure img{ width:100%; height:auto; aspect-ratio:16/9; max-height:260px; object-fit:cover; object-position:center 32%; }
 
       /* ---------- Timeline (briefing) ---------- */
       .tl{ list-style:none; margin:0 0 18px; padding:0; }
@@ -514,12 +529,12 @@
       body[data-era="modern"] .tl li{ border-color:var(--line-d); }
       .tl li:last-child{ border-bottom:none; }
       .tl .when{ flex:0 0 128px; font-weight:900; font-size:16px; line-height:1.5; }
-      .tl .when small{ display:block; font-weight:700; opacity:.65; font-size:14px; }
+      .tl .when small{ display:block; font-weight:700; opacity:.9; font-size:14.5px; }
       body[data-era="joseon"] .tl .when{ color:var(--vermillion); }
       body[data-era="modern"] .tl .when{ color:var(--amber); }
       .tl .what{ font-size:17px; }
       .memo{ list-style:none; margin:0; padding:0; }
-      .memo li{ font-size:17px; padding:8px 0 8px 22px; position:relative; }
+      .memo li{ font-size:17px; line-height:1.75; padding:8px 0 8px 22px; position:relative; }
       .memo li::before{ content:"—"; position:absolute; left:2px; font-weight:900; color:var(--acc); }
       .card h3{ margin:0 0 10px; font-size:20px; font-weight:900; }
 
@@ -536,30 +551,34 @@
       body[data-era="joseon"] .avatar{ background:var(--paper2); color:var(--vermillion); border:1.5px solid var(--line); }
       body[data-era="modern"] .avatar{ background:var(--charcoal2); color:var(--amber); border:1.5px solid var(--line-d); }
       .stmt-head .nm{ font-weight:900; font-size:18px; }
-      .stmt-head .rl{ font-size:14.5px; opacity:.7; font-weight:600; }
-      .read-badge{ margin-left:auto; font-size:14px; font-weight:900; padding:4px 9px; border-radius:99px; border:1.5px solid currentColor; opacity:.45; white-space:nowrap; }
+      .stmt-head .rl{ font-size:15px; font-weight:600; line-height:1.5; }
+      body[data-era="joseon"] .stmt-head .rl{ color:var(--ink-soft); }
+      body[data-era="modern"] .stmt-head .rl{ color:var(--ink-dsoft); }
+      .read-badge{ margin-left:auto; font-size:14.5px; font-weight:900; padding:4px 9px; border-radius:99px; border:1.5px solid currentColor; opacity:.92; white-space:nowrap; }
       .stmt.done .read-badge{ opacity:1; color:var(--ok); border-color:var(--ok); }
-      .chev{ margin-left:8px; font-size:15px; opacity:.6; transition:transform .25s; }
+      .chev{ margin-left:8px; font-size:15px; opacity:.9; transition:transform .25s; }
       .stmt.open .chev{ transform:rotate(180deg); }
       .stmt-body{ display:none; padding:0 16px 16px; }
       .stmt.open .stmt-body{ display:block; animation:fadeUp .3s ease both; }
-      .quote{ font-family:"Noto Serif KR", serif; font-size:18px; line-height:1.9; margin:0; padding:15px 16px; border-radius:10px; }
+      .quote{ font-family:"Noto Serif KR", serif; font-size:18px; font-weight:500; line-height:1.92; word-break:keep-all; overflow-wrap:break-word; margin:0; padding:15px 16px; border-radius:10px; }
       body[data-era="joseon"] .quote{ background:var(--paper); }
-      body[data-era="modern"] .quote{ background:var(--charcoal2); font-family:"Noto Sans KR", sans-serif; font-size:17px; }
-      .lock-note{ font-size:15px; font-weight:700; opacity:.65; margin:0; }
+      body[data-era="modern"] .quote{ background:var(--charcoal2); font-family:"Noto Sans KR", sans-serif; font-size:17.5px; }
+      .lock-note{ font-size:15.5px; font-weight:700; line-height:1.65; margin:0; }
+      body[data-era="joseon"] .lock-note{ color:var(--ink-soft); }
+      body[data-era="modern"] .lock-note{ color:var(--ink-dsoft); }
 
       /* ---------- Contradiction / picks ---------- */
       .versus{ margin-top:22px; }
       .stmt-chip{
         display:block; width:100%; text-align:left; border-radius:12px; padding:12px 14px; margin-bottom:9px;
-        font-size:16.5px; font-weight:600; border:1.5px solid; background:transparent; color:inherit; line-height:1.65;
+        font-size:17px; font-weight:600; border:1.5px solid; background:transparent; color:inherit; line-height:1.7;
       }
       body[data-era="joseon"] .stmt-chip{ border-color:var(--line); background:var(--card); }
       body[data-era="modern"] .stmt-chip{ border-color:var(--line-d); background:var(--card-d); }
       .stmt-chip b{ font-weight:900; }
       .stmt-chip.picked{ border-color:var(--acc); box-shadow:0 0 0 2px var(--acc) inset; }
-      .stmt-chip small{ display:block; font-weight:600; opacity:.65; margin-top:2px; }
-      .feedback{ display:none; border-radius:12px; padding:14px 16px; font-size:17px; margin-top:14px; }
+      .stmt-chip small{ display:block; font-size:14.5px; font-weight:600; opacity:.9; margin-top:2px; }
+      .feedback{ display:none; border-radius:12px; padding:14px 16px; font-size:17px; line-height:1.75; margin-top:14px; }
       .feedback.show{ display:block; animation:fadeUp .3s ease both; }
       .feedback.bad{ background:rgba(192,57,43,.1); border:1px solid rgba(192,57,43,.45); }
       .feedback.good{ background:rgba(46,125,79,.1); border:1px solid rgba(46,125,79,.5); }
@@ -568,8 +587,8 @@
         font-weight:900; font-size:21.5px; padding:3px 14px; border-radius:8px; transform:rotate(-5deg); letter-spacing:.2em; margin-bottom:10px;
       }
       .hint-row{ margin-top:14px; display:flex; justify-content:flex-end; }
-      .hint-btn{ background:none; border:none; font-size:15px; font-weight:800; text-decoration:underline; text-underline-offset:3px; color:inherit; opacity:.75; padding:8px 4px; }
-      .hint-box{ display:none; font-size:15.5px; margin-top:8px; padding:12px 14px; border-radius:10px; line-height:1.65; }
+      .hint-btn{ background:none; border:none; font-size:15.5px; font-weight:800; text-decoration:underline; text-underline-offset:3px; color:inherit; opacity:.95; padding:8px 4px; }
+      .hint-box{ display:none; font-size:16px; margin-top:8px; padding:12px 14px; border-radius:10px; line-height:1.75; }
       body[data-era="joseon"] .hint-box{ background:var(--paper2); }
       body[data-era="modern"] .hint-box{ background:var(--charcoal2); }
       .hint-box.show{ display:block; }
@@ -580,7 +599,7 @@
       .delay-banner{ display:none; margin-top:14px; border-radius:12px; padding:14px 16px; border:1.5px dashed var(--danger); }
       .delay-banner.show{ display:block; animation:fadeUp .3s ease both; }
       .delay-banner .db-title{ font-weight:900; font-size:17px; margin:0 0 2px; }
-      .delay-banner .db-sub{ font-size:15px; margin:0 0 10px; opacity:.8; }
+      .delay-banner .db-sub{ font-size:15.5px; line-height:1.65; margin:0 0 10px; }
       .delay-banner .db-count{ font-variant-numeric:tabular-nums; color:var(--danger); }
       .delay-track{ height:8px; border-radius:99px; overflow:hidden; background:rgba(127,127,127,.28); }
       .delay-track > i{ display:block; height:100%; width:100%; background:var(--danger); border-radius:99px; }
@@ -598,14 +617,16 @@
 
       /* ---------- Timeline ordering game ---------- */
       #s-timeline .lead{ margin-bottom:8px; }
-      .tl-subnote{ font-size:14.5px; font-weight:600; opacity:.68; margin:0 0 12px; line-height:1.55; }
+      .tl-subnote{ font-size:15.5px; font-weight:600; margin:0 0 12px; line-height:1.7; }
+      body[data-era="joseon"] .tl-subnote{ color:var(--ink-soft); }
+      body[data-era="modern"] .tl-subnote{ color:var(--ink-dsoft); }
       .tl-example-note{
         display:flex; gap:9px; align-items:flex-start; font-size:15px; font-weight:700; line-height:1.55;
         padding:10px 12px; border-radius:11px; border:1.5px dashed var(--ok); margin:0 0 10px;
         background:rgba(46,125,79,.08);
       }
       .tl-example-note .tl-ex-badge{ flex:0 0 auto; font-size:14px; font-weight:900; letter-spacing:.06em; color:#fff; background:var(--ok); border-radius:999px; padding:2px 8px; margin-top:1px; white-space:nowrap; }
-      .tl-progress{ font-size:14.5px; font-weight:800; opacity:.75; margin:0 0 10px; font-variant-numeric:tabular-nums; }
+      .tl-progress{ font-size:15px; font-weight:800; opacity:.95; margin:0 0 10px; font-variant-numeric:tabular-nums; }
       .tl-pick{
         display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; border-radius:12px; padding:12px 14px; margin-bottom:9px;
         font-size:17px; font-weight:600; border:1.5px solid; background:transparent; color:inherit; line-height:1.55;
@@ -619,7 +640,7 @@
       .tl-pick .tl-main{ flex:1 1 auto; min-width:0; display:block; }
       .tl-pick .tw{ display:block; font-weight:900; color:var(--acc); white-space:normal; word-break:keep-all; font-size:18.5px; line-height:1.35; letter-spacing:-.01em; }
       .tl-pick .tw .tw-modern{ font-weight:900; }
-      .tl-pick .tl-text{ display:block; font-size:16.5px; line-height:1.55; margin-top:2px; word-break:keep-all; }
+      .tl-pick .tl-text{ display:block; font-size:17px; line-height:1.62; margin-top:2px; word-break:keep-all; }
       .tl-pick .tl-state{ display:none; font-size:14px; font-weight:900; letter-spacing:.05em; margin-top:5px; }
       .tl-pick.picked{ border-color:var(--acc); box-shadow:0 0 0 1.5px var(--acc) inset; }
       body[data-era="joseon"] .tl-pick.picked{ background:#fff8e8; }
@@ -651,17 +672,17 @@
       /* ---------- Ending / share card ---------- */
       .score-card{ text-align:center; padding:26px 18px; }
       .score-num{ font-family:"Noto Serif KR", serif; font-size:60px; font-weight:900; line-height:1; }
-      .score-num small{ font-size:23px; font-weight:700; opacity:.6; }
+      .score-num small{ font-size:23px; font-weight:700; opacity:.82; }
       .grade{ font-size:21.5px; font-weight:900; margin-top:8px; color:var(--acc); }
-      .score-sub{ font-size:15.5px; opacity:.78; margin-top:6px; line-height:1.6; }
+      .score-sub{ font-size:16px; margin-top:6px; line-height:1.7; }
       .time-grade-box{ margin-top:18px; padding-top:16px; border-top:1px dashed; }
       body[data-era="modern"] .time-grade-box{ border-color:var(--line-d); }
       body[data-era="joseon"] .time-grade-box{ border-color:var(--line); }
-      .time-grade-box .tg-label{ font-size:14px; font-weight:900; letter-spacing:.14em; opacity:.6; margin:0 0 4px; }
+      .time-grade-box .tg-label{ font-size:14.5px; font-weight:900; letter-spacing:.1em; opacity:.9; margin:0 0 4px; }
       .time-grade-box .tg-main{ font-family:"Noto Serif KR", serif; font-size:34px; font-weight:900; line-height:1.25; margin:0; font-variant-numeric:tabular-nums; }
       .time-grade-box .tg-main .tg-rank{ color:var(--acc); }
       .time-grade-box .tg-title{ font-size:20px; font-weight:900; margin:2px 0 0; color:var(--acc); }
-      .time-grade-box .tg-desc{ font-size:14.5px; opacity:.7; margin:2px 0 0; }
+      .time-grade-box .tg-desc{ font-size:15px; opacity:.92; line-height:1.6; margin:2px 0 0; }
       .tg-table{ width:100%; border-collapse:collapse; margin-top:10px; font-size:15.5px; }
       .tg-table td{ padding:7px 8px; border-bottom:1px dashed; text-align:left; }
       body[data-era="joseon"] .tg-table td{ border-color:var(--line); }
@@ -669,10 +690,10 @@
       .tg-table tr:last-child td{ border-bottom:none; }
       .tg-table .r{ font-weight:900; color:var(--acc); white-space:nowrap; width:52px; }
       .tg-table .t{ font-weight:800; white-space:nowrap; }
-      .tg-table .w{ opacity:.7; text-align:right; white-space:nowrap; }
+      .tg-table .w{ opacity:.92; text-align:right; white-space:nowrap; }
       .letters-duo{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
       .mini-letter{ background:#f8f1de; color:#38302a; border:1px solid #d9cba6; border-radius:6px; padding:18px; font-family:"Noto Serif KR", serif; font-size:17px; line-height:1.85; }
-      .mini-letter .from{ font-weight:900; font-size:14.5px; letter-spacing:.1em; color:#8a6d3b; margin-bottom:8px; font-family:"Noto Sans KR", sans-serif; }
+      .mini-letter .from{ font-weight:900; font-size:14.5px; letter-spacing:.1em; color:#6f5527; margin-bottom:8px; font-family:"Noto Sans KR", sans-serif; }
       .mini-letter p{ margin:0; }
       .share-card{
         margin-top:16px; border-radius:14px; padding:20px; color:#f5ecd7;
@@ -684,7 +705,7 @@
       .share-card .sc-timetitle{ font-size:17px; font-weight:800; color:#f0b269; margin:0 0 10px; }
       .share-card .sc-challenge{ font-size:17.5px; font-weight:900; margin:0 0 14px; padding:11px 13px; border:1.5px dashed #f0b269; border-radius:10px; text-align:center; }
       .share-card .sc-grid{ font-size:24px; letter-spacing:.28em; line-height:1.5; margin:0 0 4px; font-variant-numeric:tabular-nums; }
-      .share-card .sc-legend{ font-size:14px; opacity:.72; margin:0 0 12px; }
+      .share-card .sc-legend{ font-size:14.5px; opacity:.92; margin:0 0 12px; }
       .share-card pre{
         white-space:pre-wrap; word-break:keep-all; font-family:"Noto Sans KR", sans-serif; font-size:15.5px; line-height:1.75;
         background:rgba(0,0,0,.28); border-radius:10px; padding:13px 14px; margin:0 0 12px;
@@ -696,14 +717,16 @@
       body[data-era="joseon"] .clue-panel{ background:var(--card); }
       body[data-era="modern"] .clue-panel{ background:var(--card-d); }
       .clue-panel h3{ margin:0 0 4px; font-size:20.5px; font-weight:900; }
-      .clue-panel .sub{ font-size:14.5px; opacity:.65; margin:0 0 16px; }
+      .clue-panel .sub{ font-size:15px; margin:0 0 16px; line-height:1.65; }
+      body[data-era="joseon"] .clue-panel .sub{ color:var(--ink-soft); }
+      body[data-era="modern"] .clue-panel .sub{ color:var(--ink-dsoft); }
       .clue{ border-radius:12px; padding:13px 14px; margin-bottom:10px; border:1px solid; }
       body[data-era="joseon"] .clue{ border-color:var(--line); background:var(--paper); }
       body[data-era="modern"] .clue{ border-color:var(--line-d); background:var(--charcoal2); }
       .clue .ce{ font-size:14px; font-weight:900; letter-spacing:.1em; color:var(--acc); }
       .clue .ct{ font-weight:900; font-size:17px; margin:2px 0 3px; }
-      .clue .cx{ font-size:16px; margin:0; opacity:.88; line-height:1.65; }
-      .clue-empty{ font-size:16.5px; opacity:.6; }
+      .clue .cx{ font-size:17px; margin:0; line-height:1.72; }
+      .clue-empty{ font-size:17px; opacity:.9; }
 
       /* ---------- Toast ---------- */
       .toast{
@@ -741,7 +764,7 @@
       .field-title{ font-size:clamp(28px,6vw,40px); font-weight:900; margin:0; letter-spacing:.02em; line-height:1.2; }
       .field-subtitle{ color:#93a3bd; margin:8px 0 0; font-size:17px; line-height:1.65; }
       .field-subtitle b{ color:#e9eef7; font-weight:700; }
-      .field-note{ color:#93a3bd; margin:6px 0 0; font-size:14.5px; line-height:1.6; }
+      .field-note{ color:#bcc9de; margin:6px 0 0; font-size:15px; line-height:1.65; }
       .field-statusbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0 12px; }
       .field-counter{
         font-family:"Galmuri11", monospace; font-size:16px; background:#0d1424;
@@ -828,7 +851,7 @@
       .field-list-head h3{
         font-family:"Galmuri11", monospace; font-weight:400; font-size:18px; margin:0; letter-spacing:.06em;
       }
-      .field-list-head span{ color:#93a3bd; font-size:14.5px; }
+      .field-list-head span{ color:#bcc9de; font-size:15px; }
       .field-clue-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
       .field-clue-slot{
         text-align:left; font:inherit; cursor:default; width:100%; min-height:88px;
@@ -894,8 +917,6 @@
       }
 
       @media (max-width:560px){
-        .scene-cut img{ height:150px; }
-        .scene-cut.banner img{ height:118px; }
         .game-title{ font-size:36px; }
         .duo{ grid-template-columns:1fr; }
         .tl .when{ flex-basis:96px; }
@@ -911,8 +932,8 @@
         52%{ opacity:1; } 71%{ opacity:.7; } 86%{ opacity:.9; }
       }
       @keyframes sceneBreath{
-        from{ transform:scale(1.02) translateY(0); }
-        to{ transform:scale(1.06) translateY(-4px); }
+        from{ transform:scale(1.004) translateY(0); }
+        to{ transform:scale(1.018) translateY(-2px); }
       }
       /* cover duo cards — the two investigators, breathing */
       .duo .card{ position:relative; animation:idleBob 3.6s ease-in-out infinite; }
@@ -945,7 +966,7 @@
         background:radial-gradient(circle, #cfe9ff 0%, #7fb6d9 60%, rgba(127,182,217,0) 80%);
         box-shadow:0 0 10px 4px rgba(127,182,217,.4); animation-delay:1s;
       }
-      .bd-link{ font-size:14px; font-weight:700; opacity:.6; }
+      .bd-link{ font-size:14.5px; font-weight:700; opacity:.9; }
       #s-briefing .era-tag::before{
         content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px;
         background:radial-gradient(circle, #ffd88a 0%, #e8a33d 60%, rgba(232,163,61,0) 80%);
@@ -953,21 +974,21 @@
         animation:lanternFlicker 2.4s ease-in-out infinite; vertical-align:1px;
       }
       /* scene cuts — slow breathing zoom + lantern glow flicker */
-      .scene-cut{ position:relative; overflow:hidden; border-radius:14px; }
+      .scene-cut{ position:relative; }
       .scene-cut img{ animation:sceneBreath 7s ease-in-out infinite alternate; }
       .scene-cut::after{
-        content:""; position:absolute; top:0; left:0; right:0; height:190px; pointer-events:none;
+        content:""; position:absolute; top:0; left:0; right:0; height:auto; aspect-ratio:4/3; max-height:460px; pointer-events:none;
         border-radius:14px; mix-blend-mode:screen;
         background:
           radial-gradient(circle at 16% 32%, rgba(255,186,92,.34) 0%, rgba(255,186,92,0) 42%),
           radial-gradient(circle at 84% 26%, rgba(255,170,80,.22) 0%, rgba(255,170,80,0) 40%);
         animation:lanternFlicker 3.1s ease-in-out infinite;
       }
-      .scene-cut.banner::after{ height:150px; }
-      #briefFigure{ position:relative; overflow:hidden; border-radius:14px; }
+      .scene-cut.banner::after{ aspect-ratio:16/9; max-height:300px; }
+      #briefFigure{ position:relative; }
       #briefFigure img{ animation:sceneBreath 7s ease-in-out infinite alternate; }
       #briefFigure::after{
-        content:""; position:absolute; top:0; left:0; right:0; height:150px; pointer-events:none;
+        content:""; position:absolute; top:0; left:0; right:0; height:auto; aspect-ratio:16/9; max-height:260px; pointer-events:none;
         border-radius:14px; mix-blend-mode:screen;
         background:radial-gradient(circle at 18% 34%, rgba(255,186,92,.3) 0%, rgba(255,186,92,0) 44%);
         animation:lanternFlicker 3.1s ease-in-out infinite;
@@ -976,10 +997,6 @@
       .avatar{ animation:idleBob 3.2s ease-in-out infinite; }
       .stmt:nth-child(2n) .avatar{ animation-delay:.8s; }
       .stmt:nth-child(3n) .avatar{ animation-delay:1.6s; }
-      @media (max-width:560px){
-        .scene-cut::after{ height:150px; }
-        .scene-cut.banner::after{ height:118px; }
-      }
 
       /* ---------- Motion: letter clue cards (prop sparkle) ---------- */
       @keyframes propTwinkle{
@@ -1113,17 +1130,16 @@
          missing/slow file never leaves a blank or flashing frame. */
       .scene-cut.has-video::after{ display:none; }
       .scene-cut .scene-video{
-        position:absolute; top:0; left:0; width:100%; height:190px;
-        object-fit:cover; object-position:center 38%;
+        position:absolute; top:0; left:0; width:100%; height:auto;
+        aspect-ratio:4/3; max-height:460px;
+        object-fit:cover; object-position:center 30%;
         border-radius:14px; background:#0d1017; border:1px solid #232733;
-        box-shadow:0 10px 24px rgba(10,12,20,.32);
         opacity:0; transition:opacity .6s ease; pointer-events:none;
       }
+      #s-joseon .scene-video{ object-position:center 28%; }
+      #s-modern .scene-video{ object-position:center; }
       .scene-cut .scene-video.is-playing,
       .scene-cut .scene-video.poster-only{ opacity:1; }
-      @media (max-width:560px){
-        .scene-cut .scene-video{ height:150px; }
-      }
 
       /* ---------- Letter-chest transition (서찰 봉인 → 현대) ---------- */
       .letter-transition{
@@ -1532,7 +1548,7 @@
 
         <div class="card" style="margin-top:14px">
           <h3>기록 해설 — 시간 등급과 오답 딜레이</h3>
-          <p style="font-size:15.5px;margin:0 0 4px;opacity:.85;line-height:1.7">시간 등급은 수사를 시작한 순간부터 사건이 닫힐 때까지의 소요 시간으로 정해진다. 오답 딜레이로 기다린 시간도 그대로 포함된다.</p>
+          <p style="font-size:16px;margin:0 0 4px;line-height:1.75">시간 등급은 수사를 시작한 순간부터 사건이 닫힐 때까지의 소요 시간으로 정해진다. 오답 딜레이로 기다린 시간도 그대로 포함된다.</p>
           <table class="tg-table">
             <tr><td class="r">S등급</td><td class="t">포도청 명탐정</td><td class="w">5분 이내</td></tr>
             <tr><td class="r">A등급</td><td class="t">눈썰미 좋은 나장</td><td class="w">8분 이내</td></tr>
