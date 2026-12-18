@@ -3658,21 +3658,19 @@
             var head = el("button", "stmt-head has-summary"); head.type = "button";
             head.setAttribute("aria-expanded", "false");
             var top = el("span", "stmt-top");
-            /* portrait-001-1.jpg ~ portrait-005-4.jpg sit next to index.html at
-               deploy time (case no. - suspect order). №006 has no portraits yet,
-               and a missing file falls back to the initial avatar underneath. */
+            /* portrait-001-1.jpg ~ portrait-006-4.jpg sit next to index.html at
+               deploy time (case no. - suspect order), and a missing file falls
+               back to the initial avatar underneath. */
             var portrait = el("span", "portrait-wrap");
             portrait.appendChild(el("span", "avatar", s.initial));
-            if (c.id !== "006"){
-              var pImg = el("img");
-              pImg.alt = s.name + " 초상";
-              pImg.loading = "lazy";
-              pImg.decoding = "async";
-              pImg.addEventListener("load", function(){ pImg.classList.add("is-loaded"); });
-              pImg.addEventListener("error", function(){ pImg.remove(); });
-              pImg.src = "portrait-" + c.id + "-" + (si + 1) + ".jpg";
-              portrait.appendChild(pImg);
-            }
+            var pImg = el("img");
+            pImg.alt = s.name + " 초상";
+            pImg.loading = "lazy";
+            pImg.decoding = "async";
+            pImg.addEventListener("load", function(){ pImg.classList.add("is-loaded"); });
+            pImg.addEventListener("error", function(){ pImg.remove(); });
+            pImg.src = "portrait-" + c.id + "-" + (si + 1) + ".jpg";
+            portrait.appendChild(pImg);
             top.appendChild(portrait);
             var nmWrap = el("span", "stmt-meta");
             nmWrap.appendChild(el("span", "nm", s.name));
